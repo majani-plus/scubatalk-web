@@ -78,7 +78,12 @@ async function sdkDocsIntegrations() {
       // The site's own 404 page stays in charge.
       disable404Route: true,
       social:
-        launch.sdkPublic || launch.reposPublic ? [{ icon: "github", label: "GitHub", href: site.repos.client }] : [],
+        launch.sdkPublic || launch.reposPublic
+          ? [
+              { icon: "github", label: "GitHub", href: site.repos.client },
+              { icon: "npm", label: "npm", href: "https://www.npmjs.com/package/scubatalk-client" },
+            ]
+          : [],
       customCss: ["@fontsource-variable/inter", "@fontsource/plus-jakarta-sans/800.css", "./src/styles/starlight.css"],
       sidebar: [
         { label: "Introduction", slug: "sdk" },

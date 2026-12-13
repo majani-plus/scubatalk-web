@@ -37,7 +37,7 @@ ${
 ## Source code
 
 - [App](${site.repos.app}): the ScubaTalk app for iPhone and Android (Expo, React Native)
-- [ScubaTalk SDK](${site.repos.client}): scubatalk-client, the TypeScript library the app uses to talk to ScubaBoard
+- [ScubaTalk SDK](${site.repos.client}): scubatalk-client, the TypeScript library the app uses to talk to ScubaBoard (on npm: https://www.npmjs.com/package/scubatalk-client)
 - [Website](${site.repos.web}): this site (Astro)
 - [Push relay](${site.repos.relay}): the small service that delivers encrypted notifications to phones
 - [Contributing](${site.repos.app}/blob/main/CONTRIBUTING.md)
