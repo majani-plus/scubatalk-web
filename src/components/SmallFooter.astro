@@ -1,0 +1,15 @@
+---
+interface Props {
+  links: [label: string, href: string][];
+}
+const { links } = Astro.props;
+---
+
+<footer class="site-footer dark">
+  <div class="wrap foot-small">
+    <span>Open-source community project, published by Majani Plus · MIT License · Not affiliated with ScubaBoard</span>
+    <nav aria-label="Footer" class="foot-links">
+      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+  </div>
+</footer>

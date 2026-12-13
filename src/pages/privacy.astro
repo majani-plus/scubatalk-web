@@ -1,0 +1,329 @@
+---
+import Icon from "../components/Icon.astro";
+import Nav from "../components/Nav.astro";
+import SmallFooter from "../components/SmallFooter.astro";
+import Base from "../layouts/Base.astro";
+import { githubLink, legal, privacy, site } from "../site.config";
+
+const short = [
+  "ScubaTalk is an unofficial app for the ScubaBoard forums. ScubaBoard holds your account and everything posted there. We don't.",
+  "The app talks straight to ScubaBoard. Your password goes only to ScubaBoard, and the app doesn't store it.",
+  "No ads, no analytics, no tracking. We don't sell or share data.",
+  "Crash reports are on by default. They leave out your username and posts, and you can turn them off in Settings.",
+  "Push notifications are optional. ScubaBoard encrypts them for your phone, and our relay passes them on without being able to read them.",
+  "What the app keeps, it keeps on your phone. Signing out erases your session, cache, drafts, blocks and filters.",
+];
+const toc = [
+  ["short", "The short version"],
+  ["who", "Who we are"],
+  ["role", "Our role: an unofficial client"],
+  ["phone", "What stays on your phone"],
+  ["us", "What reaches us"],
+  ["not", "What we never collect"],
+  ["others", "Other services involved"],
+  ["site", "This website"],
+  ["choices", "Your choices and rights"],
+  ["security", "Security"],
+  ["kids", "Children"],
+  ["changes", "Changes and contact"],
+];
+---
+
+<Base
+  title="ScubaTalk privacy policy"
+  description="ScubaTalk is an unofficial ScubaBoard client. Your login and posts go to ScubaBoard, not to us. No ads, analytics or tracking."
+  path="/privacy"
+>
+  <header class="site-header dark">
+    <Nav links={[["Home", "/"], ...githubLink]} />
+    <div class="wrap band">
+      <h1 class="page-title">Privacy policy</h1>
+      <p class="sub">
+        For the ScubaTalk app and scubatalk.app · {privacy.effectiveDate ? `Effective ${privacy.effectiveDate}` : "Draft, effective date to be announced"}
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <nav aria-labelledby="toc-h" class="toc">
+      <h2 id="toc-h">On this page</h2>
+      {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <article class="doc">
+      <section id="short" aria-labelledby="short-h" class="short card">
+        <h2 id="short-h">The short version</h2>
+        <ul>
+          {
+            short.map((t) => (
+              <li>
+                <Icon name="check" class="tick" />
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <h2 id="who">Who we are</h2>
+      <p>
+        ScubaTalk is a free, open-source community project. {legal.company} ("Majani Plus", "we", "us"), {legal.registration}, publishes the app on the App Store and Google Play, runs the services it uses (the notification relay, crash reporting and this website), and is responsible for them under this policy. This policy explains what the app and this website do with information about you. Contact: <a
+          href={`mailto:${site.email}`}>{site.email}</a
+        >.
+      </p>
+
+      <h2 id="role">Our role: an unofficial client</h2>
+      <p>
+        ScubaTalk is an independent, unofficial app for reading and posting on ScubaBoard (scubaboard.com). It is not made, endorsed or operated by ScubaBoard or its owners. Think of it as a different window onto ScubaBoard, like a web browser: the app talks directly from your phone to ScubaBoard. It names itself as ScubaTalk in each request (its "user agent"), so ScubaBoard can tell that you use the app.
+      </p>
+      <p>
+        <strong>ScubaBoard, not Majani Plus, holds your account and all content</strong>: your profile, posts, messages, reactions, photos and settings on the site. ScubaBoard's own privacy policy and terms govern that data. We can't see, change, export or delete it. For anything about your ScubaBoard account or content, contact ScubaBoard.
+      </p>
+      <p>
+        ScubaBoard sees what you do in the app the same way it would in a browser, including your online status and current activity if your ScubaBoard settings show them. You can change those settings in the app under Settings → Privacy.
+      </p>
+      <p>
+        Messages in the General chit-chat room can be read by any ScubaBoard member. Reading the room doesn't add you to its list of members; posting there lists you as active for about 30 minutes.
+      </p>
+
+      <h2 id="phone">What stays on your phone</h2>
+      <p>To work, the app keeps some information on your device. None of it is sent to us.</p>
+      <ul>
+        <li>
+          <strong>Your ScubaBoard session.</strong> When you log in, ScubaBoard gives the app session cookies, as it would give your browser. They're kept in your phone's system cookie store, which the ScubaBoard pages the app opens (such as password reset) also use. The app also remembers your username, member ID and avatar, so it knows who you are when offline.
+        </li>
+        <li><strong>Not your password.</strong> It's sent to ScubaBoard over an encrypted connection when you log in, and the app doesn't keep it. Your phone's password manager can save it if you choose.</li>
+        <li>
+          <strong>Cached reading.</strong> Forums, threads, member profiles, media, resources, your watched threads and your feed are kept for up to a day, so the app opens quickly and works offline. Direct messages, alerts, chat and search results are kept in memory only, never written to disk. Images you view are also kept in the app's image cache.
+        </li>
+        <li><strong>Drafts</strong> you are writing. When you're logged in, reply drafts are also saved to your ScubaBoard account, as the website does, so you can finish them on another device.</li>
+        <li>
+          <strong>Your settings</strong>, such as appearance and text size, the members you block and the words you filter. Blocking a member also adds them to your ignore list on ScubaBoard.
+        </li>
+        <li><strong>Notification keys</strong>, if you turn on push notifications (see below), in your phone's secure storage.</li>
+      </ul>
+      <p>
+        "Sign out and erase local data" in Settings ends your session and erases the cache, drafts, blocks, filters and notification keys. It keeps your app settings, such as appearance and text size, and doesn't empty the image cache. Uninstalling the app removes its data, except that on iPhone your notification keys and registration, kept in the Keychain, can outlast an uninstall, so sign out first to remove them.
+      </p>
+
+      <h2 id="us">What reaches us</h2>
+      <h3>Crash reports (on by default, optional)</h3>
+      <p>
+        If the app hits an error or crashes, it sends a report to Sentry, a service that collects errors for us. A report contains the error and where in the code it happened, the app version, your device model and operating system version, and a short trail of what the app did just before, such as the kind of screen that was open and the requests it made.
+      </p>
+      <p>
+        We configure the app to leave out your username and ScubaBoard user ID, your posts and messages, what you type, cookies and search terms, and to cut page addresses down to their type: <code>/threads/gas-density.672070/</code> becomes <code>/threads/:id</code>, so a report doesn't show which thread or member you were looking at. Our Sentry projects are set not to store IP addresses, though Sentry may work out an approximate location, such as the country, from the connection. Sentry stores these reports in its EU region (Germany).
+      </p>
+      <p>Turn crash reports off in Settings → Send crash reports. The change applies the next time the app starts.</p>
+
+      <h3>Push notifications (optional)</h3>
+      <p>Push notifications stay off until you turn them on. When you do:</p>
+      <ul>
+        <li>
+          The app makes encryption keys that never leave your phone, and registers with our relay at push.scubatalk.app, a small service hosted by Cloudflare. The relay stores one record per device: the platform (iPhone or Android), your phone's push token from Apple or Google, and a hashed key the app uses to update or delete the record. It stores no username, account, IP address or notification content.
+        </li>
+        <li>
+          The app gives ScubaBoard the relay's address for your device, the way a browser signs up for ScubaBoard's notifications. ScubaBoard decides what to send, based on your ScubaBoard preferences.
+        </li>
+        <li>
+          ScubaBoard encrypts each notification for the keys on your phone (the Web Push standard) and sends it to the relay, which hands it to Apple or Google to deliver. Your phone decrypts it.
+        </li>
+      </ul>
+      <p>
+        Most of ScubaBoard's notifications are too large to pass through Apple or Google directly, so the relay keeps each one, still encrypted, in a mailbox for your device and tells your phone to fetch it. It's deleted as soon as your phone fetches it, and anything not fetched is deleted 15 minutes after the most recent notification. The relay can't read notifications at any point.
+      </p>
+      <p>
+        The relay uses your IP address only in the moment, to limit how often one address can register, and doesn't keep it. If the relay itself hits an error, it reports it to Sentry with no notification content, request headers, user information or device IDs.
+      </p>
+      <p>
+        Turning notifications off, or signing out, deletes your record from the relay and your subscription from ScubaBoard. If you're offline at the time, the app finishes this the next time it starts. If you uninstall without signing out, the relay deletes the record the next time ScubaBoard sends you a notification and Apple or Google report that the push token no longer works.
+      </p>
+
+      <h3>App status check</h3>
+      <p>
+        When it starts, the app reads a small file from scubatalk.app that tells it whether the service is available. This request carries no personal information, but like any web request it reaches our hosting provider (see "This website").
+      </p>
+      <h3>Email</h3>
+      <p>
+        If you email us, including a report the app opens in your email app, we receive your email address and message, and use them only to reply and to handle reports.
+      </p>
+
+      <h2 id="not">What we never collect</h2>
+      <ul>
+        <li>Your ScubaBoard password, posts, messages or private profile details.</li>
+        <li>Analytics, usage tracking, advertising identifiers or ad networks.</li>
+        <li>Your contacts, or your location from the phone. (Crash reports can carry the approximate location described above.)</li>
+        <li>Your photos. The app opens your photos or camera only when you choose a picture to attach, and that picture goes to ScubaBoard, not to us.</li>
+      </ul>
+      <p>We don't sell, rent or share personal information, and we don't build profiles of you.</p>
+
+      <h2 id="others">Other services involved</h2>
+      <ul>
+        <li><strong>ScubaBoard</strong>: everything you read and post, your account, and the notifications it sends. Their privacy policy and terms apply.</li>
+        <li><strong>Apple and Google</strong>: app downloads, and notification delivery if you turn it on.</li>
+        <li><strong>Sentry</strong>: crash reports from the app, if left on, and error reports from the notification relay. Stored in the EU (Germany).</li>
+        <li><strong>Cloudflare</strong>: hosting for this website, the app status file and the notification relay.</li>
+        <li>
+          <strong>Other websites</strong>: images and video previews in posts load from wherever they're hosted, usually ScubaBoard and sometimes other sites, such as YouTube. Links to other sites open in an in-app browser.
+        </li>
+      </ul>
+      <p>Each handles data under its own privacy policy. Some of these providers are in the United States.</p>
+
+      <h2 id="site">This website</h2>
+      <p>
+        scubatalk.app doesn't use cookies, analytics or trackers. Our hosting provider, Cloudflare, may keep standard request logs, such as IP address and browser type, for security and reliability, under its own privacy policy. We don't keep request logs ourselves, for this website or for the relay.
+      </p>
+
+      <h2 id="choices">Your choices and rights</h2>
+      <ul>
+        <li>Turn crash reports or push notifications off in Settings.</li>
+        <li>Choose what ScubaBoard shows about you, such as your online status, in Settings → Privacy.</li>
+        <li>Sign out and erase local data, or uninstall the app. See <a href="/delete">deleting your data</a>.</li>
+        <li>To ask about or delete crash reports from your device, email us with the approximate date and device model.</li>
+        <li>For your ScubaBoard account and content, contact ScubaBoard.</li>
+      </ul>
+      <p>
+        Depending on where you live (for example under the GDPR or California law), you may have rights to access or delete personal information we hold. Because we hold so little, most requests are about crash reports; email us and we'll help.
+      </p>
+
+      <h2 id="security">Security</h2>
+      <p>
+        The app talks to ScubaBoard, our relay and Sentry only over encrypted connections. Notifications are encrypted by ScubaBoard for your phone, so our relay, Apple and Google can't read them. Notification keys are kept in your phone's secure storage. No system is perfectly secure, so we keep the data we hold to the minimum described here.
+      </p>
+
+      <h2 id="kids">Children</h2>
+      <p>ScubaTalk isn't directed at children under 13, and we don't knowingly collect information from them. ScubaBoard's own age rules apply to its accounts.</p>
+
+      <h2 id="changes">Changes and contact</h2>
+      <p>
+        If this policy changes, we'll update it here with a new effective date. Questions or requests: <a
+          href={`mailto:${site.email}`}>{site.email}</a
+        >. See also the <a href="/terms">terms of use</a>.
+      </p>
+      <h3>What changed on 13 December 2026</h3>
+      <ul>
+        <li>Explained push notifications in full, including the relay's mailbox for large notifications and how your registration is deleted.</li>
+        <li>Listed what crash reports contain, and that Sentry may work out an approximate location.</li>
+        <li>
+          Corrected what the app keeps: the cache includes your watched threads and feed, reply drafts are also saved to ScubaBoard, blocks are added to your ScubaBoard ignore list, and signing out doesn't empty the image cache.
+        </li>
+        <li>Added the chat room, your online status on ScubaBoard, and images and videos from other sites.</li>
+      </ul>
+    </article>
+  </main>
+
+  <SmallFooter
+    links={[
+      ["Home", "/"],
+      ["Terms", "/terms"],
+      ["Support", "/support"],
+      ...githubLink,
+    ]}
+  />
+</Base>
+
+<style>
+  .band {
+    padding: 40px 24px 56px;
+  }
+  .sub {
+    margin: 14px 0 0;
+    font-size: 1.0625rem;
+    color: var(--container);
+  }
+  .layout {
+    padding: 40px 24px 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .toc {
+    flex: 1 1 220px;
+    display: grid;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .toc h2 {
+    margin: 0 0 6px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .doc {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: 760px;
+  }
+  .doc h2 {
+    margin: 48px 0 12px;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 24px;
+  }
+  .doc h3 {
+    margin: 24px 0 6px;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .doc p,
+  .doc li {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-body);
+  }
+  .doc p {
+    margin: 0 0 14px;
+  }
+  .doc ul {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+  .doc li {
+    margin-bottom: 6px;
+  }
+  .doc code {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .doc .short {
+    padding: 28px;
+    border-radius: var(--radius-card);
+    scroll-margin-top: 24px;
+  }
+  .doc .short h2 {
+    margin-top: 0;
+  }
+  .doc .short ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .doc .short li {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+  }
+  .short :global(.tick) {
+    color: var(--success);
+    margin-top: 3px;
+  }
+  mark {
+    background: var(--warning-container);
+    color: var(--on-warning-container);
+    padding-inline: 2px;
+  }
+</style>

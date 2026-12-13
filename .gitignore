@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+.DS_Store
+*.log
+
+# SDK docs, copied/generated at build time from vendor/scubatalk-client (astro.config.mjs)
+src/content/docs/sdk/

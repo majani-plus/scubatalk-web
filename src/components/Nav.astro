@@ -1,0 +1,18 @@
+---
+interface Props {
+  links: [label: string, href: string][];
+  download?: boolean;
+}
+const { links, download = true } = Astro.props;
+---
+
+<nav aria-label="Main" class="nav wrap">
+  <a href="/" class="brand">
+    <img src="/scubatalk-symbol.svg" alt="" width="30" height="30" />
+    <span class="wordmark">ScubaTalk</span>
+  </a>
+  <div class="nav-links">
+    {links.map(([label, href]) => <a href={href}>{label}</a>)}
+  </div>
+  {download && <a href="/download" class="btn btn-primary btn-sm">Download</a>}
+</nav>

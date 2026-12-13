@@ -1,0 +1,58 @@
+// Every value the owner may need to change lives in this file.
+// Search for "TODO(owner)" to find the ones still unresolved before launch.
+
+/** Pre-launch switches. Flip each one when it becomes true. */
+export const launch = {
+  /** A signed APK is attached to a public GitHub release. */
+  apkAvailable: false,
+  /** The app, website and relay repos are public on GitHub. Until then, no GitHub links to them are shown. */
+  reposPublic: true,
+  /** The SDK repo (scubatalk-client) is public: turns on the /sdk docs and links to the SDK repo. */
+  sdkPublic: true,
+};
+
+const github = {
+  app: "https://github.com/majani-plus/scubatalk-app",
+  client: "https://github.com/majani-plus/scubatalk-client",
+};
+/** "owner/name" of the app repo, for the release lookup. */
+export const appRepoPath = new URL(github.app).pathname;
+/** Spread into nav/footer link lists: a GitHub link only once the repos are public. */
+export const githubLink: [string, string][] = launch.reposPublic ? [["GitHub", github.app]] : [];
+
+/**
+ * SDK docs at /sdk/, built from the vendor/scubatalk-client submodule (see astro.config.mjs).
+ * On once the SDK repo is public; `SDK_DOCS=1 bun run build` builds them locally before that.
+ */
+export const sdkDocs = launch.sdkPublic || launch.reposPublic || process.env.SDK_DOCS === "1";
+export const developersLink: [string, string][] = sdkDocs ? [["Developers", "/sdk"]] : [];
+
+export const site = {
+  url: "https://scubatalk.app",
+  name: "ScubaTalk",
+  publisher: "Majani Plus LLC",
+  email: "hello@scubatalk.app",
+  scubaboard: "https://scubaboard.com",
+  repos: github,
+  // The APK details are read at build time from the latest GitHub release of
+  // `repos.app` (see src/release.ts). These are used only when that fails
+  // (repo private, no release yet, offline build). `null` = show fallback text.
+  apkFallback: {
+    version: null as string | null, // TODO(owner): e.g. "v1.0.0"
+    size: null as string | null, // TODO(owner): e.g. "38 MB"
+    date: null as string | null, // TODO(owner): e.g. "1 December 2026"
+    sha256: null as string | null, // TODO(owner): hex digest of the APK
+  },
+  // Not available from the GitHub API, so set it by hand.
+  minAndroid: "Android 7.0" as string | null, // Expo SDK 58 minSdk 24
+} as const;
+
+export const privacy = {
+  effectiveDate: "13 December 2026",
+} as const;
+
+export const legal = {
+  /** Full registered name, as on divekit.app and simpleprayer.app. */
+  company: "Majani Plus for Wholesale and Retail Trade LLC",
+  registration: "a limited liability company registered in Egypt under Commercial Registration No. 287436",
+} as const;

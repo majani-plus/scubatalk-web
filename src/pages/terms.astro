@@ -1,0 +1,112 @@
+---
+import Doc from "../layouts/Doc.astro";
+import { legal, privacy, site } from "../site.config";
+---
+
+<Doc
+  title="ScubaTalk terms of use"
+  heading="Terms of use"
+  description="The terms for using ScubaTalk, an unofficial client for the ScubaBoard forums: your responsibilities, content rules, and the limits of our role."
+  path="/terms"
+  sub={`For the ScubaTalk app · ${privacy.effectiveDate ? `Effective ${privacy.effectiveDate}` : "Draft, effective date to be announced"}`}
+>
+  <p>
+    These terms are an agreement between you and {legal.company} ("Majani Plus", "we", "us"), {legal.registration}, about your use of the ScubaTalk app (the "App"). By logging in or otherwise using the App, you agree to them. If you don't agree, don't use the App.
+  </p>
+
+  <h2>1. What ScubaTalk is</h2>
+  <p>
+    ScubaTalk is a free, open-source community project: an independent, <strong>unofficial client</strong> for the ScubaBoard forums at scubaboard.com ("ScubaBoard"). It displays ScubaBoard pages in a native app and sends what you post to ScubaBoard, the same way a web browser would. Majani Plus publishes the App and runs the services it uses, and is the party responsible for it under these terms; the source code is open to anyone under the MIT licence. It is not made, endorsed, sponsored or operated by ScubaBoard or its owners, and we are not their agent. "ScubaBoard" is a name and trademark of its owners and is used only to describe what the App works with.
+  </p>
+
+  <h2>2. Your ScubaBoard account</h2>
+  <ul>
+    <li>Reading works without an account. To post, react or send messages you need a ScubaBoard account, which you get from ScubaBoard, not from us.</li>
+    <li>Your account, and everything you do with it through the App, is governed by ScubaBoard's own terms, rules and privacy policy. You agree to follow them.</li>
+    <li>You are responsible for your account, your login details and everything posted from it. ScubaBoard may suspend, limit or close accounts under its own rules; we have no control over that.</li>
+  </ul>
+
+  <h2>3. Content belongs to its authors and ScubaBoard</h2>
+  <ul>
+    <li>Posts, messages, photos, usernames and other content shown in the App ("Content") are created by ScubaBoard members and hosted by ScubaBoard. <strong>Majani Plus does not own, host, store, edit, review or endorse Content.</strong> The App only displays it, and keeps short-lived copies on your own device to work quickly and offline. Push notifications pass through our relay only in encrypted form, which we can't read.</li>
+    <li>You keep whatever rights you have in what you post, under ScubaBoard's terms. You give us no licence to it, and we claim none, beyond displaying it to you and sending it to ScubaBoard on your instruction.</li>
+    <li>Content may be inaccurate, outdated, offensive or unlawful. You use it at your own risk. Views in Content are the authors', not ours.</li>
+  </ul>
+
+  <h2>4. Diving information is not professional advice</h2>
+  <p>
+    ScubaBoard is a discussion forum. Nothing shown in the App is professional, medical or safety advice, or a substitute for proper training, certification, a qualified instructor, a dive computer or your own judgement. Diving carries a risk of serious injury and death. We are not responsible for any decision you make based on Content.
+  </p>
+
+  <h2>5. Rules for using the App</h2>
+  <p>You agree not to use the App to post or send anything that is:</p>
+  <ul>
+    <li>abusive, harassing, threatening, hateful or discriminatory;</li>
+    <li>sexually explicit, or harmful to minors;</li>
+    <li>illegal, or encourages illegal or dangerous activity;</li>
+    <li>spam, a scam, impersonation, or someone else's private information;</li>
+    <li>infringing someone else's rights.</li>
+  </ul>
+  <p>
+    There is <strong>no tolerance for objectionable content or abusive users</strong>. You also agree not to misuse the App: no automated or bulk access, scraping, attempts to break ScubaBoard's or our systems, or use that breaks ScubaBoard's rules.
+  </p>
+
+  <h2>6. Reporting, blocking and moderation</h2>
+  <ul>
+    <li>
+      Every post has a <strong>Report</strong> option, and you can also report members from their profile and chat messages by pressing and holding them. Reports go to ScubaBoard's moderators, who decide whether to remove content or act against an account. A reported post is hidden for you straight away. If you're browsing as a guest, or your account can't post yet, the App opens an email to us with the report instead.
+    </li>
+    <li>You can <strong>block</strong> members, which hides their posts and messages in the App and adds them to your ignore list on ScubaBoard, and filter words in Settings.</li>
+    <li>
+      You can also report content or members to us at <a href={`mailto:${site.email}`}>{site.email}</a>. We review reports within 24 hours and may hide reported content or members for all users of the App, and pass the report to ScubaBoard. We can't remove content from ScubaBoard itself.
+    </li>
+  </ul>
+
+  <h2>7. Availability</h2>
+  <p>
+    The App depends on ScubaBoard, which we don't control. It may change, break, slow down or stop working at any time, including if ScubaBoard changes its site or asks us to stop. We may change, suspend or discontinue the App, or any part of it, at any time without notice or liability.
+  </p>
+
+  <h2>8. Open source</h2>
+  <p>
+    The App's source code is licensed under the MIT licence. These terms cover your use of the App as we distribute it; the MIT licence covers the code.
+  </p>
+
+  <h2>9. No warranty</h2>
+  <p>
+    THE APP IS PROVIDED FREE OF CHARGE, "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AVAILABILITY AND NON-INFRINGEMENT. We don't warrant that the App will be uninterrupted, secure or error-free, that Content is accurate, or that posts will be delivered.
+  </p>
+
+  <h2>10. Limitation of liability</h2>
+  <p>
+    TO THE FULLEST EXTENT PERMITTED BY LAW, MAJANI PLUS AND ITS MEMBERS, EMPLOYEES AND CONTRIBUTORS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR LOSS OF DATA, CONTENT, ACCOUNTS, GOODWILL OR PROFITS, OR FOR PERSONAL INJURY OR DEATH ARISING FROM RELIANCE ON CONTENT, ARISING FROM OR RELATED TO THE APP, CONTENT, SCUBABOARD OR THESE TERMS, HOWEVER CAUSED. OUR TOTAL LIABILITY FOR ALL CLAIMS IS LIMITED TO US$50. Some places don't allow some of these limits; there, they apply to the fullest extent allowed.
+  </p>
+
+  <h2>11. Indemnity</h2>
+  <p>
+    You agree to defend, indemnify and hold harmless Majani Plus from claims, losses and costs (including reasonable legal fees) arising from what you post or send, your use of the App, or your breach of these terms, ScubaBoard's terms or the law.
+  </p>
+
+  <h2>12. App stores</h2>
+  <p>
+    If you got the App from Apple's App Store, you also agree to Apple's Licensed Application End User License Agreement, and: these terms are between you and Majani Plus, not Apple; Apple has no obligation to provide maintenance or support and isn't responsible for the App, for any claims relating to it, or for any third-party intellectual property claims; and Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you. If you got the App from Google Play, Google Play's terms also apply.
+  </p>
+
+  <h2>13. Ending your use</h2>
+  <p>
+    You can stop using the App at any time by signing out and uninstalling it. We may stop providing the App to you if you break these terms. Sections 3, 4 and 9 to 14 continue to apply after that.
+  </p>
+
+  <h2>14. General</h2>
+  <ul>
+    <li>
+      These terms are governed by the laws of the Arab Republic of Egypt, and you and we submit to the non-exclusive jurisdiction of the courts of Egypt. If you are a consumer, you keep the protection of the mandatory laws of the country where you live, and you may be able to bring a claim in the courts there.
+    </li>
+    <li>If any part of these terms can't be enforced, the rest still applies. Not enforcing a term isn't a waiver of it.</li>
+    <li>These terms and the <a href="/privacy">privacy policy</a> are the whole agreement between you and us about the App.</li>
+    <li>We may update these terms. We'll post the new version here with a new date; continuing to use the App means you accept it.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>{legal.company} · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Doc>

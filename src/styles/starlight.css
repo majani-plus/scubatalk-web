@@ -1,0 +1,49 @@
+/* ScubaTalk brand for the Starlight SDK docs at /sdk/. Values from global.css tokens. */
+:root {
+  --sl-font: "Inter Variable", Inter;
+  --sl-font-display: "Plus Jakarta Sans", "Inter Variable", Inter, system-ui, sans-serif;
+
+  /* Dark (Starlight's default): the site's deep-sea surfaces. */
+  --sl-color-accent-low: #17375c;
+  --sl-color-accent: #7fa8d9;
+  --sl-color-accent-high: #c9dbf2;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e1e8f1;
+  --sl-color-gray-2: #c3cfdd;
+  --sl-color-gray-3: #93a3b8;
+  --sl-color-gray-4: #5d7190;
+  --sl-color-gray-5: #24405f;
+  --sl-color-gray-6: #11243d;
+  --sl-color-black: #0b1a2e;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dce4ef;
+  --sl-color-accent: #24507f;
+  --sl-color-accent-high: #17375c;
+  --sl-color-white: #17263d;
+  --sl-color-gray-1: #17263d;
+  --sl-color-gray-2: #2f3e55;
+  --sl-color-gray-3: #506078;
+  --sl-color-gray-4: #8492a6;
+  --sl-color-gray-5: #c9d3e0;
+  --sl-color-gray-6: #e5ebf2;
+  --sl-color-gray-7: #eef2f7;
+  --sl-color-black: #f8fafc;
+  --sl-color-bg-nav: #ffffff;
+}
+
+.site-title,
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top {
+  font-family: var(--sl-font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.site-title {
+  font-size: 1.25rem;
+  color: var(--sl-color-white);
+}
+.sl-markdown-content :is(h2, h3) {
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,29 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[]; // CSS px the frame can render at, plus 2x
+  sizes: string;
+  class?: string;
+  priority?: boolean; // hero only
+}
+const { src, alt, widths, sizes, class: cls, priority } = Astro.props;
+// Keep decoding async even for the hero: "sync" made AVIF decode block the main thread ~1.2 s (Lighthouse mobile 78 vs 99).
+---
+
+<div class:list={["ph", cls]}>
+  <Picture
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    formats={["avif", "webp"]}
+    fallbackFormat="png"
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
+    decoding="async"
+  />
+</div>

@@ -1,0 +1,318 @@
+/* Tokens from the handoff's design-tokens/tokens.json (light theme). */
+:root {
+  --bg: #e9eef4;
+  --surface: #f8fafc;
+  --surface-raised: #ffffff;
+  --fill: #e5ebf2;
+  --ink: #17263d;
+  --ink-2: #506078;
+  --ink-3: #59677d;
+  --ink-body: #2f3e55;
+  --navy: #17375c;
+  --on-navy: #f4f7fb;
+  --on-navy-muted: #bfcada;
+  --harbour: #24507f;
+  --link: #24507f;
+  --container: #dce4ef;
+  --on-container: #17375c;
+  --action: #b4473e;
+  --on-action: #ffffff;
+  --success: #1fa463;
+  --warning-container: #fff3df;
+  --on-warning-container: #7a4a00;
+  --focus: #24507f;
+  /* Website-only surfaces (dark theme values reused on the light site). */
+  --deep: #0b1a2e;
+  --deep-ink: #e1e8f1;
+  --deep-ink-2: #a3b2c6;
+  --deep-ink-3: #93a3b8;
+  --coral: #ee8a7f;
+  --on-coral: #33100c;
+  --coral-tint: #ffc9c2;
+
+  --radius-tile: 14px;
+  --radius-input: 16px;
+  --radius-row-group: 22px;
+  --radius-card: 24px;
+  --radius-post: 26px;
+  --radius-panel: 32px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 0 0 1px rgba(15, 35, 60, 0.04), 0 4px 14px 0 rgba(15, 35, 60, 0.06);
+  --shadow-float: 0 12px 32px 0 rgba(23, 55, 92, 0.18);
+
+  --font-body: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* #24507F disappears on navy/harbour, so dark surfaces get a light ring. */
+.dark :focus-visible {
+  outline-color: var(--on-navy);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 10;
+  padding: 12px 18px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 700;
+}
+.skip:focus {
+  top: 12px;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.h2-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ico {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.card {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.btn-lg {
+  min-height: 54px;
+  padding: 0 26px;
+  font-size: 1.0625rem;
+}
+.btn-sm {
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+.btn-primary,
+.btn-primary:hover {
+  background: var(--action);
+  color: var(--on-action);
+}
+.btn-tonal,
+.btn-tonal:hover {
+  background: var(--container);
+  color: var(--on-container);
+}
+.btn-navy,
+.btn-navy:hover {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.btn-light,
+.btn-light:hover {
+  background: var(--on-navy);
+  color: var(--navy);
+}
+.btn-outline,
+.btn-outline:hover {
+  padding: 0 24px;
+  border: 1.5px solid rgba(244, 247, 251, 0.5);
+  color: var(--on-navy);
+}
+
+/* Icon tiles */
+.tile {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--container);
+  color: var(--on-container);
+}
+
+/* Phone frame */
+.ph {
+  flex: none;
+  border-radius: 44px;
+  padding: 9px;
+  background: var(--deep);
+  box-shadow:
+    0 24px 60px rgba(11, 26, 46, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ph img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 36px;
+}
+
+/* Header, shared by every page */
+.site-header {
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--on-navy);
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--on-navy);
+}
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.04em;
+}
+.nav-links {
+  display: flex;
+  gap: 22px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.nav-links a,
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  color: var(--container);
+  text-decoration: none;
+}
+.nav-links a:hover,
+.foot-links a:hover {
+  color: var(--on-navy);
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* Small footer (Download, Privacy, 404) */
+.site-footer {
+  background: var(--deep);
+  color: var(--on-navy-muted);
+}
+.foot-small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 32px;
+  padding-block: 32px;
+  font-size: 0.875rem;
+}
+.foot-small > span {
+  margin-right: auto;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-weight: 600;
+}
+
+/* Navy title band (Download, Privacy, 404) */
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.page-lede {
+  margin: 16px 0 0;
+  max-width: 620px;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--container);
+}

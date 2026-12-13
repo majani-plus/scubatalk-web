@@ -1,0 +1,51 @@
+---
+import Doc from "../layouts/Doc.astro";
+import { legal, site } from "../site.config";
+---
+
+<Doc
+  title="ScubaTalk child safety standards"
+  heading="Child safety standards"
+  description="ScubaTalk's standards against child sexual abuse and exploitation (CSAE): zero tolerance, in-app reporting, and how we act on reports."
+  path="/child-safety"
+  sub="Our standards against child sexual abuse and exploitation (CSAE)."
+>
+  <h2>Zero tolerance</h2>
+  <p>
+    ScubaTalk has zero tolerance for child sexual abuse and exploitation (CSAE), including child sexual abuse material (CSAM), grooming, sexualisation of minors, and any content or behaviour that endangers children. This applies to everything posted or sent through the app.
+  </p>
+
+  <h2>What ScubaTalk is</h2>
+  <p>
+    ScubaTalk is an unofficial app for the ScubaBoard diving forums, made by {legal.company}. Posts and messages are hosted by ScubaBoard, not by us. We don't host user content (push notifications pass through our relay only in encrypted form, which we can't read), but we act on anything that reaches people through our app.
+  </p>
+
+  <h2>How to report</h2>
+  <ul>
+    <li>
+      <strong>In the app:</strong> tap ⋯ on any post, then <strong>Report post</strong>. The report goes to ScubaBoard's moderators and the post is hidden for you straight away. You can also report a member from their profile, report a chat message by pressing and holding it, and block the member. If you're browsing as a guest, or your account can't post yet, the app opens an email to us with the report instead.
+    </li>
+    <li><strong>By email:</strong> <a href={`mailto:${site.email}?subject=Child%20safety%20report`}>{site.email}</a> with a link to the post, conversation or member.</li>
+    <li>If a child is in immediate danger, contact your local police or emergency services first.</li>
+  </ul>
+
+  <h2>What we do with a report</h2>
+  <ul>
+    <li>We review child-safety reports as a priority, and within 24 hours.</li>
+    <li>We hide the content and the member for every user of the app, and report them to ScubaBoard so the content can be removed at the source and the account acted on.</li>
+    <li>
+      We report apparent CSAM to the National Center for Missing &amp; Exploited Children (NCMEC) through its CyberTipline, and to other relevant authorities as required by law, and we cooperate with law enforcement.
+    </li>
+    <li>We don't download, keep or forward CSAM except as required to report it to the authorities.</li>
+  </ul>
+
+  <h2>Compliance</h2>
+  <p>
+    ScubaTalk complies with applicable child safety laws, Google Play's Child Safety Standards policy and Apple's App Review Guidelines. The app is not directed at children; ScubaBoard's own age rules apply to its accounts.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Our designated child-safety contact is the child-safety lead at {legal.company}, reachable at <a href={`mailto:${site.email}`}>{site.email}</a>. See also our <a href="/terms">terms of use</a> and <a href="/privacy">privacy policy</a>.
+  </p>
+</Doc>

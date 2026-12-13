@@ -1,0 +1,307 @@
+---
+import { Picture } from "astro:assets";
+import appIcon from "../assets/brand/app-icon-1024.png";
+import Icon from "../components/Icon.astro";
+import Nav from "../components/Nav.astro";
+import SmallFooter from "../components/SmallFooter.astro";
+import Base from "../layouts/Base.astro";
+import { appName, getApk } from "../release";
+import { developersLink, githubLink, launch, site } from "../site.config";
+
+const apk = await getApk();
+const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Boolean).join(" · ") || "Latest release on GitHub" : "Not released yet";
+---
+
+<Base
+  title="Download ScubaTalk for Android"
+  description={
+    launch.apkAvailable
+      ? "Get the free, open-source ScubaTalk app for Android. Signed APK from GitHub, with Google Play and the App Store coming soon."
+      : "ScubaTalk, a free and open-source app for the ScubaBoard forums, is coming soon to Android and iPhone."
+  }
+  path="/download"
+>
+  <header class="site-header dark">
+    <Nav
+      download={false}
+      links={[
+        ["Home", "/"],
+        ...githubLink,
+        ["Privacy", "/privacy"],
+      ]}
+    />
+    <div class="wrap band">
+      <h1 class="page-title">Download ScubaTalk</h1>
+      <p class="page-lede">
+        {
+          launch.apkAvailable
+            ? "Free for Android today. Google Play and the App Store are on the way."
+            : "ScubaTalk isn't out yet. It's coming to Android first, then the App Store. It will be free."
+        }
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap dl">
+    <div class="cards">
+      <section aria-labelledby="apk-h" class="dl-card apk">
+        <div class="apk-head">
+          <Picture src={appIcon} alt="" widths={[56, 112]} sizes="56px" formats={["avif", "webp"]} fallbackFormat="png" class="apk-icon" />
+          <div>
+            <h2 id="apk-h">Android APK</h2>
+            <p class="apk-meta">{meta}</p>
+          </div>
+        </div>
+        {
+          launch.apkAvailable ? (
+            <>
+              <p>Signed release from GitHub.{site.minAndroid && ` ${site.minAndroid}+`}</p>
+              <a href={apk.downloadUrl} class="btn btn-lg btn-primary dl-btn"><Icon name="download" />Download APK</a>
+              <a href={`${site.repos.app}/releases`} class="notes">Release notes and older versions</a>
+            </>
+          ) : (
+            <>
+              <span class="badge">Coming soon</span>
+              <p>A signed APK will be published here at launch.{site.minAndroid && ` ${site.minAndroid}+`}</p>
+            </>
+          )
+        }
+      </section>
+      <section aria-labelledby="play-h" class="dl-card card">
+        <span class="badge">Coming soon</span>
+        <h2 id="play-h">Google Play</h2>
+        <p>Automatic updates, once the listing is live.</p>
+        <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
+      </section>
+      <section aria-labelledby="ios-h" class="dl-card card">
+        <span class="badge">Coming soon</span>
+        <h2 id="ios-h">iPhone</h2>
+        <p>On its way to the App Store.</p>
+        <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
+      </section>
+    </div>
+
+    {launch.apkAvailable && (
+    <section aria-labelledby="install-h" class="install">
+      <div class="steps">
+        <h2 id="install-h">Installing the APK</h2>
+        <ol>
+          <li><span>1</span><p><strong>Download</strong> the APK on your phone.</p></li>
+          <li><span>2</span><p><strong>Open it</strong> and allow your browser to install apps.</p></li>
+          <li><span>3</span><p><strong>Tap Install</strong>, then Open.</p></li>
+          <li><span>4</span><p><strong>Log in</strong> with ScubaBoard, or browse as a guest.</p></li>
+        </ol>
+        <p class="updating">Updating? Install the new APK over the old one. You stay logged in.</p>
+      </div>
+      <div class="code-cards">
+        <div class="code-card card">
+          <h3>Check your download</h3>
+          <p>Match the checksum on the release page.</p>
+          <pre tabindex="0">sha256sum {apk.fileName}
+# {apk.sha256 ?? "SHA-256 from the release page"}</pre>
+        </div>
+        <div class="code-card card">
+          <h3>Build it yourself</h3>
+          <p>Needs Bun, Node and the Android SDK.</p>
+          <pre tabindex="0">git clone --recurse-submodules {site.repos.app}
+cd {appName} &amp;&amp; bun install
+bun run android</pre>
+        </div>
+      </div>
+    </section>
+    )}
+
+    <p class="disclaimer">
+      Unofficial and not affiliated with ScubaBoard. Posting needs a ScubaBoard account. <a href={site.scubaboard}>Visit ScubaBoard</a>
+    </p>
+  </main>
+
+  <SmallFooter
+    links={[
+      ["Home", "/"],
+      ["Privacy", "/privacy"],
+      ...githubLink,
+      ...developersLink,
+    ]}
+  />
+</Base>
+
+<style>
+  .band,
+  .dl {
+    padding-inline: 24px;
+  }
+  .band {
+    padding-block: 40px 120px;
+  }
+  .dl {
+    margin-top: -84px;
+    padding-bottom: 72px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+  }
+  .dl-card {
+    min-width: 0;
+    padding: 30px;
+    border-radius: var(--radius-post);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .apk {
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+  }
+  .dl-card h2 {
+    margin: 0;
+    font-size: 1.3125rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .dl-card p {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .apk-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .apk-head :global(.apk-icon) {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-tile);
+    flex: none;
+  }
+  .apk-head .apk-meta {
+    margin-top: 2px;
+    font-size: 0.875rem;
+  }
+  .dl-btn {
+    margin-top: auto;
+    padding: 0 24px;
+  }
+  .notes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: -8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: var(--warning-container);
+    color: var(--on-warning-container);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .install {
+    margin-top: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .steps {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+  .steps h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  ol {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+  li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  li span {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--navy);
+    color: var(--on-navy);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  li p {
+    margin: 6px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .updating {
+    margin: 22px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .code-cards {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .code-card {
+    min-width: 0;
+    padding: 26px;
+    border-radius: var(--radius-card);
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .code-card p {
+    margin: 0 0 14px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  pre {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-input);
+    background: var(--deep);
+    color: var(--deep-ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .disclaimer {
+    margin: 56px 0 0;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: var(--container);
+    color: var(--navy);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .disclaimer a {
+    color: var(--navy);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import Doc from "../layouts/Doc.astro";
+import { site } from "../site.config";
+---
+
+<Doc
+  title="ScubaTalk support"
+  heading="Support"
+  description="Help with the ScubaTalk app: logging in, notifications, reporting content and contacting us."
+  path="/support"
+  sub="ScubaTalk is an unofficial app for the ScubaBoard forums. It isn't affiliated with ScubaBoard."
+>
+  <h2>Contact</h2>
+  <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>. We read everything, usually within a few days.</p>
+
+  <h2>Common questions</h2>
+  <h3>I can't log in</h3>
+  <p>
+    Use the same username or email and password as on scubaboard.com. If you use two-step verification, the app asks for the code next. If you forgot your password, tap "Forgot password?" to reset it on ScubaBoard.
+  </p>
+  <h3>Why can't I post or reply?</h3>
+  <p>
+    New accounts that are waiting for approval or email confirmation can only read until ScubaBoard activates them. The app shows ScubaBoard's notice when that's the case, and you can keep reading in the meantime.
+  </p>
+  <h3>Is this the official ScubaBoard app?</h3>
+  <p>
+    No. ScubaTalk is an unofficial, free and open-source community project, published by Majani Plus. It isn't affiliated with or endorsed by ScubaBoard. Posts and usernames belong to ScubaBoard and its members.
+  </p>
+  <h3>How do I get push notifications?</h3>
+  <p>
+    Log in, then turn on Push notifications in Settings. ScubaBoard decides what to notify you about: choose which alerts also send a push in Settings → Preferences. Notifications are encrypted by ScubaBoard for your phone, and our relay can't read them.
+  </p>
+  <h3>How do I report a post or block someone?</h3>
+  <p>
+    Tap the ⋯ button on a post and choose "Report post". The report goes to ScubaBoard's moderators and the post is hidden for you straight away. To report a member, open their profile and use its menu; in the chat, press and hold a message. If you're browsing as a guest, or your account can't post yet, the app opens an email to us with the report instead.
+  </p>
+  <p>"Block" hides a member's posts and messages in the app and adds them to your ScubaBoard ignore list. You can also filter words in Settings → Keyword filter.</p>
+  <h3>How do I turn off crash reports?</h3>
+  <p>In Settings, turn off "Send crash reports". The change applies the next time the app starts. See the <a href="/privacy">privacy policy</a> for what a report contains.</p>
+  <h3>How do I sign out and remove my data from the phone?</h3>
+  <p>In Settings, tap "Sign out and erase local data". See <a href="/delete">deleting your data</a>.</p>
+  <h3>Something on ScubaBoard itself is wrong</h3>
+  <p>Your ScubaBoard account, posts and messages are run by ScubaBoard. For those, contact ScubaBoard through scubaboard.com.</p>
+</Doc>

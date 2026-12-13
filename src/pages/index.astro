@@ -1,0 +1,979 @@
+---
+import { Picture } from "astro:assets";
+import appIcon from "../assets/brand/app-icon-1024.png";
+import s01 from "../assets/screenshots/01-onboarding.png";
+import s02 from "../assets/screenshots/02-forums-home.png";
+import s04 from "../assets/screenshots/04-thread.png";
+import s07 from "../assets/screenshots/07-composer.png";
+import s08 from "../assets/screenshots/08-new-feed.png";
+import s09 from "../assets/screenshots/09-alerts.png";
+import s11 from "../assets/screenshots/11-thread-dark.png";
+import s15 from "../assets/screenshots/15-search.png";
+import Icon from "../components/Icon.astro";
+import Nav from "../components/Nav.astro";
+import Phone from "../components/Phone.astro";
+import Base from "../layouts/Base.astro";
+import { launch, sdkDocs, site } from "../site.config";
+
+const description =
+  "Read and post on ScubaBoard from a calm, native app for iPhone and Android. Free, open source (MIT), no tracking. An unofficial community project, not affiliated with ScubaBoard.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "ScubaTalk",
+  description,
+  operatingSystem: "Android, iOS",
+  applicationCategory: "SocialNetworkingApplication",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  license: "https://opensource.org/licenses/MIT",
+  publisher: { "@type": "Organization", name: site.publisher },
+  url: site.url,
+};
+
+const featSizes = "(max-width: 846px) 220px, (max-width: 1154px) 26vw, 300px";
+const featWidths = [220, 300, 440, 600];
+
+const more = [
+  ["lines", "Unread, watched and new posts"],
+  ["eye", "Watch threads and forums"],
+  ["search", "Search with filters"],
+  ["heart", "Reactions, polls and votes"],
+  ["pencil", "Reply drafts that sync"],
+  ["chat", "Direct messages"],
+  ["chats", "General chit-chat room"],
+  ["bookmark", "Bookmarks"],
+  ["image", "Media gallery and resources"],
+  ["user", "Profiles with dive details"],
+  ["shield", "Report, block and filter"],
+  ["phone", "Native on Android and iPhone"],
+] as const;
+
+const gallery = [
+  [s02, "Forums home", "Forums"],
+  [s08, "What's new feed", "What's new"],
+  [s04, "A thread", "Threads"],
+  [s07, "The reply composer", "Replying"],
+  [s15, "Search results", "Search"],
+  [s01, "Welcome screen", "Getting started"],
+] as const;
+
+const promises = [
+  ["lines", "Posts stay on ScubaBoard. Nothing is copied."],
+  ["shield", "Same account, rules and moderators."],
+  ["pulse", "Gentle on ScubaBoard's servers."],
+] as const;
+
+const faq = [
+  ["Is this the official ScubaBoard app?", "No. It's an independent community project, not affiliated with or endorsed by ScubaBoard."],
+  ["Do I need a new account?", "No. Use your ScubaBoard login, or browse as a guest."],
+  ["Is my password safe?", null],
+  ["Does it collect any data?", "No ads, no analytics, no tracking. Crash reports, which leave out your username and posts, are on by default; turn them off in Settings. If you turn on push notifications, our relay stores your phone's push token. The privacy policy has the details."],
+  ["Is it really free?", "Yes. No price, no in-app purchases, no subscriptions."],
+] as const;
+---
+
+<Base title="ScubaTalk: a free, open-source app for the ScubaBoard forums" description={description} path="/" jsonLd={jsonLd}>
+  <header class="site-header dark">
+    <Nav
+      links={[
+        ["Features", "#features"],
+        ["Screenshots", "#screens"],
+        ["ScubaBoard", "#scubaboard"],
+        ["Open source", "#open-source"],
+        ["Privacy", "/privacy"],
+      ]}
+    />
+
+    <section class="wrap hero" aria-labelledby="hero-h">
+      <div class="hero-copy">
+        <div class="hero-pills">
+          <span>Free</span><span>Open source</span><span>Unofficial</span>
+        </div>
+        <h1 id="hero-h">The ScubaBoard forums, made for your phone.</h1>
+        <p class="hero-sub">Read and reply on ScubaBoard in a calm, native app for Android and iPhone.</p>
+        <div class="hero-ctas">
+          {
+            launch.apkAvailable ? (
+              <a href="/download" class="btn btn-lg btn-primary"><Icon name="download" />Download for Android</a>
+            ) : (
+              <a href="/download" class="btn btn-lg btn-primary">Coming soon</a>
+            )
+          }
+          {launch.reposPublic && <a href={site.repos.app} class="btn btn-lg btn-outline"><Icon name="code" />View the code</a>}
+        </div>
+        <p class="hero-note">
+          {launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
+        </p>
+      </div>
+      <div class="hero-phones">
+        <Phone
+          class="hero-back"
+          src={s04}
+          alt="A ScubaTalk thread with a red divider marking eight new posts since the last visit"
+          widths={[150, 270, 540]}
+          sizes="(max-width: 790px) 150px, (max-width: 1420px) 19vw, 270px"
+          priority
+        />
+        <Phone
+          class="hero-front"
+          src={s02}
+          alt="ScubaTalk's Forums screen with unread counts"
+          widths={[170, 300, 600]}
+          sizes="(max-width: 810px) 170px, (max-width: 1428px) 21vw, 300px"
+          priority
+        />
+      </div>
+    </section>
+  </header>
+
+  <main id="main">
+    <section class="wrap highlights" aria-label="Highlights">
+      <span class="card"><Icon name="user" />Your ScubaBoard login</span>
+      <span class="card"><Icon name="eye" />Or read as a guest</span>
+      <span class="card"><Icon name="shieldCheck" />No tracking, ever</span>
+    </section>
+
+    <section id="features" class="wrap features" aria-label="Features">
+      <div class="feat card">
+        <div class="feat-copy">
+          <span class="tile tile-action"><Icon name="arrowDown" /></span>
+          <h2 class="feat-h">Pick up where you left off</h2>
+          <p>Threads open at your first unread post, with a marker for what's new. The post counter shows how far through you are and jumps to the start, your first unread or the latest post.</p>
+        </div>
+        <Phone src={s04} alt="A thread opened at the first unread post" widths={featWidths} sizes={featSizes} />
+      </div>
+
+      <div class="feat feat-deep dark">
+        <Phone src={s11} alt="A thread in dark mode" widths={featWidths} sizes={featSizes} />
+        <div class="feat-copy">
+          <span class="tile tile-coral"><Icon name="moon" /></span>
+          <h2 class="feat-h">Easy on the eyes, day or night</h2>
+          <p>Four text sizes, and a deep-navy dark mode that can follow your phone's setting.</p>
+        </div>
+      </div>
+
+      <div class="feat feat-harbour dark">
+        <div class="feat-copy">
+          <span class="tile tile-light"><Icon name="bell" /></span>
+          <h2 class="feat-h">Never miss a reply</h2>
+          <p>Quotes, mentions, reactions and messages, all in one place. Turn on push notifications to get them when the app is closed.</p>
+        </div>
+        <Phone src={s09} alt="Alerts grouped by day" widths={featWidths} sizes={featSizes} />
+      </div>
+    </section>
+
+    <section class="wrap more" aria-labelledby="more-h">
+      <h2 id="more-h">And everything else you use</h2>
+      <ul class="more-grid">
+        {
+          more.map(([icon, label]) => (
+            <li class="card">
+              <span class="tile">
+                <Icon name={icon} />
+              </span>
+              {label}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="screens" class="screens" aria-labelledby="screens-h">
+      <h2 id="screens-h" class="h2-display">A look inside</h2>
+      <p class="gal-hint" aria-hidden="true">
+        <span class="hint-touch">Swipe for more</span><span class="hint-mouse">Scroll sideways for more</span><Icon name="arrowRight" />
+      </p>
+      <section class="gal" tabindex="0" aria-label="App screenshots, scrolls sideways">
+        {
+          gallery.map(([src, alt, caption]) => (
+            <figure>
+              <Phone src={src} alt={alt} widths={[220, 440]} sizes="220px" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))
+        }
+      </section>
+      <p class="screens-note">Usernames and threads are examples.</p>
+    </section>
+
+    <section id="scubaboard" class="wrap sb" aria-labelledby="sb-h">
+      <h2 id="sb-h" class="h2-display">Made for ScubaBoard, not instead of it</h2>
+      <ul class="sb-grid">
+        {
+          promises.map(([icon, text]) => (
+            <li class="card">
+              <span class="tile">
+                <Icon name={icon} />
+              </span>
+              {text}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="supporter dark">
+        <Icon name="heart" class="supporter-ico" />
+        <p><strong>Love ScubaBoard?</strong> <span>Help keep it running by becoming a ScubaBoard Supporter.</span></p>
+        <a href={site.scubaboard} class="btn btn-light">Visit ScubaBoard<Icon name="external" class="ico-sm" /></a>
+      </div>
+      <p class="independent">ScubaTalk is independent and not affiliated with or endorsed by ScubaBoard.</p>
+    </section>
+
+    <section id="open-source" class="wrap" aria-labelledby="os-h">
+      <div class="os card">
+        <span class="tile os-tile"><Icon name="codeSlash" class="ico-30" /></span>
+        <div class="os-copy">
+          <h2 id="os-h">Open source · MIT</h2>
+          <p>
+            {launch.reposPublic ? "Read the code, report a bug or send a pull request." : "The code will be published on GitHub, under the MIT licence, when the app launches."}
+          </p>
+        </div>
+        {
+          launch.reposPublic && (
+            <div class="os-btns">
+              <a href={site.repos.app} class="btn btn-navy">The app</a>
+              <a href={site.repos.client} class="btn btn-tonal">ScubaTalk SDK</a>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="wrap get" aria-labelledby="get-h">
+      <div class="get-band dark">
+        <Picture src={appIcon} alt="ScubaTalk app icon" widths={[88, 176]} sizes="88px" formats={["avif", "webp"]} fallbackFormat="png" loading="lazy" class="get-icon" />
+        <h2 id="get-h" class="h2-display">Get ScubaTalk. It's free.</h2>
+        <div class="get-btns">
+          {
+            launch.apkAvailable ? (
+              <a href="/download" class="btn btn-lg btn-primary"><Icon name="download" />Download APK</a>
+            ) : (
+              <span class="soon">Android APK · soon</span>
+            )
+          }
+          <span class="soon">Google Play · soon</span>
+          <span class="soon">App Store · soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <div class="faq-list">
+        {
+          faq.map(([q, a]) => (
+            <details class="card">
+              <summary>
+                {q}
+                <Icon name="chevron" />
+              </summary>
+              {a ? (
+                <p>{a}</p>
+              ) : (
+                <p>
+                  It goes straight to scubaboard.com over an encrypted connection. We never see it, and the app doesn't store it. <a href="/privacy">Privacy policy</a>
+                </p>
+              )}
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark">
+    <div class="wrap foot-big">
+      <div class="brand foot-brand">
+        <img src="/scubatalk-symbol.svg" alt="" width="26" height="26" />
+        <span class="wordmark">ScubaTalk</span>
+      </div>
+      <nav aria-label="Footer" class="foot-links">
+        <a href="/download">Download</a>
+        <a href="/privacy">Privacy</a>
+        {launch.reposPublic && <a href={site.repos.app}>GitHub</a>}
+        {sdkDocs && <a href="/sdk">Developers</a>}
+        <a href="/terms">Terms</a>
+        <a href="/support">Support</a>
+        <a href={site.scubaboard}>ScubaBoard ↗</a>
+        <a href={`mailto:${site.email}`}>Contact</a>
+      </nav>
+    </div>
+    <p class="wrap foot-legal">
+      An open-source community project, published by Majani Plus LLC · MIT License · Not affiliated with ScubaBoard. ScubaBoard's name, posts and usernames belong to their owners.
+    </p>
+  </footer>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding-top: clamp(28px, 6vw, 64px);
+  }
+  .hero-copy {
+    flex: 1 1 440px;
+    min-width: 0;
+    padding-bottom: clamp(8px, 5vw, 72px);
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .hero-pills span {
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    background: rgba(244, 247, 251, 0.12);
+  }
+  h1 {
+    margin: 18px 0 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    margin: 18px 0 0;
+    max-width: 460px;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    color: var(--container);
+  }
+  .hero-ctas {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-note {
+    margin: 16px 0 0;
+    font-size: 0.875rem;
+    color: var(--on-navy-muted);
+  }
+  .hero-phones {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .hero-phones :global(.hero-back) {
+    width: clamp(150px, 19vw, 270px);
+    margin: 0 -36px -40px 0;
+    transform: rotate(-4deg);
+  }
+  .hero-phones :global(.hero-front) {
+    width: clamp(170px, 21vw, 300px);
+    position: relative;
+    margin-bottom: -80px;
+  }
+
+  /* Highlights */
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding-block: 116px 24px;
+  }
+  .highlights span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .highlights :global(.ico) {
+    color: var(--harbour);
+  }
+
+  /* Feature panels */
+  .features {
+    display: grid;
+    gap: 20px;
+    padding-block: 32px;
+  }
+  .feat {
+    border-radius: var(--radius-panel);
+    padding: clamp(28px, 5vw, 56px) clamp(24px, 5vw, 64px) 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 56px;
+    overflow: hidden;
+  }
+  /* Phone on the left on wide screens, below the copy when wrapped (like the others). */
+  .feat-deep {
+    background: var(--deep);
+    color: var(--deep-ink);
+    flex-direction: row-reverse;
+  }
+  .feat-deep .feat-copy {
+    order: -1;
+  }
+  .feat-harbour {
+    background: var(--harbour);
+    color: var(--on-navy);
+  }
+  .feat-copy {
+    flex: 1 1 320px;
+    padding-bottom: 28px;
+  }
+  .feat-h {
+    margin: 20px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .feat-copy p {
+    margin: 0;
+    max-width: 380px;
+    font-size: 1.125rem;
+    color: var(--ink-2);
+  }
+  .feat-deep .feat-copy p {
+    color: var(--deep-ink-2);
+  }
+  .feat-harbour .feat-copy p {
+    color: var(--container);
+  }
+  .feat :global(.ph) {
+    width: clamp(220px, 26vw, 300px);
+    margin: 0 auto -120px;
+    border-radius: 44px 44px 0 0;
+  }
+  .feat-deep :global(.ph) {
+    background: #1a3558;
+  }
+  .tile-action {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .tile-coral {
+    background: var(--coral);
+    color: var(--on-coral);
+  }
+  .tile-light {
+    background: var(--on-navy);
+    color: var(--harbour);
+  }
+
+  /* Stacking cards: each card sticks a little lower than the one before, so the
+     next one slides up over it, and the covered card tucks back (scales down,
+     dims). Needs scroll-driven animations; otherwise the cards just scroll.
+     Off for reduced motion and short screens.
+     Scroll-driven animations use longhands: the minifier folds `animation` +
+     `animation-timeline` into one shorthand that browsers reject. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+      .features {
+        --stack-top: clamp(12px, 3vh, 32px);
+        --stack-step: clamp(10px, 1.6vw, 20px);
+        view-timeline: --stack block;
+      }
+      .feat {
+        --i: 0;
+        position: sticky;
+        top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+        /* Fits the screen, so nothing is covered before it's seen; the phone takes the cut. */
+        max-height: calc(100svh - var(--stack-top) - 2 * var(--stack-step) - 16px);
+        transform-origin: 50% 0;
+      }
+      .feat:nth-child(2) {
+        --i: 1;
+      }
+      .feat:nth-child(3) {
+        --i: 2;
+      }
+      .feat + .feat {
+        box-shadow: 0 -16px 24px -12px rgba(11, 26, 46, 0.22); /* no side halo for the clip to cut */
+      }
+      /* Each card's third of the section, ending as the next card lands. */
+      .feat:not(:last-child),
+      .feat:not(:last-child)::after {
+        --tuck-from: calc(var(--i) * 33.33%);
+        --tuck-to: calc((var(--i) + 1) * 33.33% - var(--stack-top) - (var(--i) + 1) * var(--stack-step));
+        animation-name: feat-tuck;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --stack;
+        animation-range: exit-crossing var(--tuck-from) exit-crossing var(--tuck-to);
+      }
+      .feat:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--deep);
+        opacity: 0;
+        pointer-events: none;
+        animation-name: feat-dim;
+      }
+    }
+  }
+  /* The clip only trims what the next card already covers, so a taller card never
+     peeks out below a shorter one. */
+  @keyframes feat-tuck {
+    from,
+    40% {
+      clip-path: inset(-60px -60px 0 -60px); /* room for the shadows */
+    }
+    to {
+      transform: scale(0.95);
+      clip-path: inset(-60px -60px 50% -60px);
+    }
+  }
+  @keyframes feat-dim {
+    to {
+      opacity: 0.2;
+    }
+  }
+
+  /* Everything else */
+  .more {
+    padding-block: 40px;
+  }
+  .more h2 {
+    margin: 0 0 20px;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .more-grid,
+  .sb-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .more-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .more-grid li {
+    padding: 22px 16px;
+    border-radius: var(--radius-row-group);
+    text-align: center;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .more-grid .tile {
+    margin: 0 auto 12px;
+  }
+  /* Tiles rise in as they scroll into view; every other one a step behind. */
+  @supports (animation-timeline: view()) {
+    .more-grid li {
+      animation-name: tile-in;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover var(--d, 0%) cover calc(22% + var(--d, 0%));
+    }
+    .more-grid li:nth-child(even) {
+      --d: 4%;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .more-grid li {
+        animation-name: fade-in;
+      }
+    }
+  }
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Gallery */
+  .screens {
+    padding-block: 40px;
+  }
+  .screens h2 {
+    padding-inline: 20px;
+    text-align: center;
+  }
+  .gal-hint {
+    margin: 10px 0 0;
+    padding-inline: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .gal-hint :global(.ico) {
+    width: 18px;
+    height: 18px;
+  }
+  .hint-mouse {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hint-touch {
+      display: none;
+    }
+    .hint-mouse {
+      display: inline;
+    }
+  }
+  /* A scroller clips both axes, so the padding holds the phones' whole shadow
+     (0 24px 60px: 36px above, 84px below the frame, ~48px below the caption).
+     The negative margins keep the spacing it had with 8px / 32px padding.
+     Sideways the scroller is full-bleed, so the shadow only meets the screen edge. */
+  .gal {
+    margin-block: -14px -24px;
+    /* Trailing edge fades out: there's more to the right. */
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 40px max(20px, calc((100% - 1160px) / 2)) 56px;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .gal::-webkit-scrollbar {
+    display: none;
+  }
+  /* The mask would clip the focus ring. */
+  .gal:focus-visible {
+    mask-image: none;
+  }
+  @property --fade-l {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  @property --fade-r {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 48px;
+  }
+  @supports (animation-timeline: scroll()) {
+    .screens {
+      timeline-scope: --gal-x;
+    }
+    /* Fade whichever edge still has more to scroll to. */
+    .gal {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      scroll-timeline: --gal-x inline;
+      view-timeline: --gal-y block;
+      animation-name: gal-edges;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --gal-x;
+    }
+    /* The hint fades once someone starts scrolling the strip. */
+    .gal-hint {
+      animation-name: fade-out;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --gal-x;
+      animation-range: 0px 160px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      /* One peek to the left and back as the strip comes into view. */
+      .gal figure {
+        animation-name: gal-peek;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: both;
+        animation-timeline: --gal-y;
+        animation-range: cover 15% cover 55%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gal-hint :global(.ico) {
+      animation: nudge 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+    }
+  }
+  @keyframes gal-edges {
+    0% {
+      --fade-l: 0px;
+    }
+    8% {
+      --fade-l: 48px;
+    }
+    92% {
+      --fade-r: 48px;
+    }
+    100% {
+      --fade-l: 48px;
+      --fade-r: 0px;
+    }
+  }
+  @keyframes gal-peek {
+    50% {
+      transform: translateX(-32px);
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes nudge {
+    0%,
+    40%,
+    100% {
+      transform: none;
+    }
+    20% {
+      transform: translateX(4px);
+    }
+  }
+  .gal figure {
+    margin: 0;
+    scroll-snap-align: center;
+    flex: none;
+    width: 220px;
+    text-align: center;
+  }
+  .gal figcaption {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .screens-note {
+    margin: 0;
+    padding-inline: 20px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  /* ScubaBoard */
+  .sb {
+    padding-block: 48px;
+  }
+  .sb h2 {
+    margin-inline: auto;
+    max-width: 720px;
+    text-align: center;
+  }
+  .sb-grid {
+    margin-top: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .sb-grid li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: var(--radius-row-group);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sb-grid .tile {
+    width: 44px;
+    height: 44px;
+  }
+  .supporter {
+    margin-top: 16px;
+    padding: 24px clamp(20px, 4vw, 36px);
+    border-radius: var(--radius-card);
+    background: var(--harbour);
+    color: var(--on-navy);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+  }
+  .supporter :global(.supporter-ico) {
+    width: 32px;
+    height: 32px;
+    color: var(--coral-tint);
+  }
+  .supporter p {
+    flex: 1 1 280px;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .supporter p span {
+    color: var(--container);
+  }
+  .supporter :global(.ico-sm) {
+    width: 18px;
+    height: 18px;
+  }
+  .supporter .btn {
+    gap: 8px;
+    padding: 0 22px;
+  }
+  .independent {
+    margin: 14px 0 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  /* Open source */
+  #open-source {
+    padding-block: 24px;
+  }
+  .os {
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 32px;
+  }
+  .os-tile {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+  .os :global(.ico-30) {
+    width: 30px;
+    height: 30px;
+  }
+  .os-copy {
+    flex: 1 1 300px;
+  }
+  .os h2 {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .os p {
+    margin: 6px 0 0;
+    font-size: 1.0625rem;
+    color: var(--ink-2);
+  }
+  .os-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Download band */
+  .get {
+    padding-block: 24px 48px;
+  }
+  .get-band {
+    padding: clamp(28px, 5vw, 56px);
+    border-radius: var(--radius-panel);
+    background: var(--navy);
+    color: var(--on-navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+  .get-band :global(.get-icon) {
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .get-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 20px;
+    border-radius: var(--radius-full);
+    border: 1.5px dashed rgba(244, 247, 251, 0.45);
+    color: var(--container);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+
+  /* FAQ */
+  .faq {
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 16px 20px 64px;
+  }
+  .faq h2 {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .faq-list {
+    display: grid;
+    gap: 10px;
+  }
+  details {
+    border-radius: var(--radius-row-group);
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 18px 22px;
+    border-radius: var(--radius-row-group);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.ico) {
+    color: var(--ink-2);
+  }
+  details[open] summary :global(.ico) {
+    transform: rotate(180deg);
+  }
+  details p {
+    margin: -8px 0 0;
+    padding: 0 22px 18px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  /* Footer */
+  .foot-big {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    padding-block: 36px 20px;
+  }
+  .foot-brand .wordmark {
+    font-size: 1.25rem;
+  }
+  .foot-legal {
+    margin-block: 0;
+    padding-bottom: 28px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--deep-ink-3);
+  }
+</style>

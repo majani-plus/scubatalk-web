@@ -1,0 +1,145 @@
+---
+// Plain document page (support, terms, account deletion): navy title band, one readable column.
+import Nav from "../components/Nav.astro";
+import SmallFooter from "../components/SmallFooter.astro";
+import { developersLink, githubLink, site } from "../site.config";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  path: string;
+  sub?: string;
+}
+const { title, heading, description, path, sub } = Astro.props;
+---
+
+<Base title={title} description={description} path={path}>
+  <header class="site-header dark">
+    <Nav links={[["Home", "/"], ...githubLink]} />
+    <div class="wrap band">
+      <h1 class="page-title">{heading}</h1>
+      {sub && <p class="sub">{sub}</p>}
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <article class="doc">
+      <slot />
+    </article>
+  </main>
+
+  <SmallFooter
+    links={[
+      ["Home", "/"],
+      ["Support", "/support"],
+      ["Terms", "/terms"],
+      ["Privacy", "/privacy"],
+      ["Child safety", "/child-safety"],
+      ...developersLink,
+    ]}
+  />
+</Base>
+
+<style>
+  .band {
+    padding: 40px 24px 56px;
+  }
+  .sub {
+    margin: 14px 0 0;
+    font-size: 1.0625rem;
+    color: var(--container);
+  }
+  .layout {
+    padding: 40px 24px 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .toc {
+    flex: 1 1 220px;
+    display: grid;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .toc h2 {
+    margin: 0 0 6px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .doc {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: 760px;
+  }
+  .doc :global(h2) {
+    margin: 48px 0 12px;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 24px;
+  }
+  .doc :global(h3) {
+    margin: 24px 0 6px;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .doc :global(p),
+  .doc :global(li) {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink-body);
+  }
+  .doc :global(p) {
+    margin: 0 0 14px;
+  }
+  .doc :global(ul) {
+    margin: 0 0 14px;
+    padding-left: 22px;
+  }
+  .doc :global(li) {
+    margin-bottom: 6px;
+  }
+  .doc .short {
+    padding: 28px;
+    border-radius: var(--radius-card);
+    scroll-margin-top: 24px;
+  }
+  .doc .short h2 {
+    margin-top: 0;
+  }
+  .doc .short ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .doc .short li {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+  }
+  .short :global(.tick) {
+    color: var(--success);
+    margin-top: 3px;
+  }
+  mark {
+    background: var(--warning-container);
+    color: var(--on-warning-container);
+    padding-inline: 2px;
+  }
+</style>

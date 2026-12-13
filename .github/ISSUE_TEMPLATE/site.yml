@@ -1,0 +1,14 @@
+name: Website problem
+description: Something on scubatalk.app is wrong, broken, outdated or hard to use.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes: { label: Page, placeholder: "https://scubatalk.app/download" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: What you expected and what you saw. Include the browser and device if it's a display problem.
+    validations: { required: true }

@@ -1,0 +1,42 @@
+---
+import Doc from "../layouts/Doc.astro";
+import { site } from "../site.config";
+---
+
+<Doc
+  title="Delete your ScubaTalk data"
+  heading="Deleting your data"
+  description="How to remove everything ScubaTalk stores, and how to close a ScubaBoard account."
+  path="/delete"
+  sub="ScubaTalk is an unofficial app for the ScubaBoard forums, by Majani Plus."
+>
+  <h2>ScubaTalk has no accounts</h2>
+  <p>You log in with your ScubaBoard account. ScubaTalk doesn't create accounts, so there's no ScubaTalk account to delete.</p>
+
+  <h2>Remove what the app stores</h2>
+  <ul>
+    <li>
+      In the app, open Me → Settings and tap <strong>Sign out and erase local data</strong>. This logs you out, erases cached pages, drafts, blocks, word filters and notification keys from the phone, and removes your push notification registration from our relay and from ScubaBoard. Your app settings, such as appearance and text size, are kept.
+    </li>
+    <li>Or uninstall the app, which removes what it stored. On iPhone, sign out first, so your notification keys and registration in the Keychain are removed too.</li>
+  </ul>
+
+  <h2>Push notifications</h2>
+  <p>
+    Our relay stores only your phone's push token and platform, never your username or messages. The record is deleted when you turn notifications off or sign out (if you're offline, the app finishes this the next time it starts). If you uninstall without signing out, it's deleted the next time ScubaBoard sends you a notification and Apple or Google report that the token no longer works. Notifications waiting for your phone to fetch them are encrypted, and deleted once fetched or 15 minutes after the most recent one.
+  </p>
+
+  <h2>Crash reports</h2>
+  <p>
+    Crash reports don't include your name, username or posts. To ask us to delete crash reports from your device, email <a
+      href={`mailto:${site.email}`}>{site.email}</a
+    > with the approximate date and your device model.
+  </p>
+
+  <h2>What stays on ScubaBoard</h2>
+  <p>
+    Your ScubaBoard account, posts, messages and profile are held by ScubaBoard, as are reply drafts saved to your account and the ignore list your blocks are added to. We can't delete them. To close your ScubaBoard account or remove content, contact ScubaBoard through <a
+      href={site.scubaboard}>scubaboard.com</a
+    >.
+  </p>
+</Doc>
