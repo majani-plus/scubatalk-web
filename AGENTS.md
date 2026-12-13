@@ -25,7 +25,7 @@ This is the static Astro site for scubatalk.app. Use Bun.
 
 - No analytics, cookies, trackers, third-party embeds, CDNs or remote fonts. The privacy policy promises this.
 - No client JavaScript unless it's essential. No inline `<script>` and no `style=""` attributes, because the CSP is `'self'` only.
-- The privacy policy and terms were rewritten at the owner's request (2026-11-30). Change them only when the owner asks, and keep them true to what the app does.
+- The privacy policy and terms change only when the owner asks (last: 2026-12-13, plain-language pass). Keep them true to what the app does, and explain any technical term in plain words where it first appears.
 - Pre-launch switches live in `launch` in `src/site.config.ts` (APK available, repos public). Until flipped, the site says "coming soon" and shows no GitHub links.
 - Tone (don't change without asking a maintainer):
   - Always say "unofficial" and "not affiliated with ScubaBoard".
