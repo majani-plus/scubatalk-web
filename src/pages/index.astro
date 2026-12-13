@@ -66,13 +66,23 @@ const gallery = [
   [s01, "Welcome screen", "Getting started"],
 ] as const;
 
+const repos = [
+  [site.repos.app, "The app", "ScubaTalk for Android and iPhone."],
+  [site.repos.client, "ScubaTalk SDK", "The TypeScript library the app uses to talk to ScubaBoard."],
+  [site.repos.relay, "Push relay", "Forwards ScubaBoard's encrypted alerts to your phone."],
+  [site.repos.web, "This website", "scubatalk.app, the site you're reading."],
+] as const;
+
 const promises = [
   ["lines", "Posts stay on ScubaBoard. Nothing is copied."],
   ["shield", "Same account, rules and moderators."],
   ["pulse", "Gentle on ScubaBoard's servers."],
 ] as const;
 
-const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+const newTab = '<span class="vh"> (opens in a new tab)</span>';
+// GitHub links open in a new tab; site links stay in this one.
+const link = (href: string, text: string) =>
+  href.startsWith("https://github.com/") ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}${newTab}</a>` : `<a href="${href}">${text}</a>`;
 // Answers are trusted HTML, written here.
 const faq: [string, string][] = [
   [
@@ -136,7 +146,7 @@ const faq: [string, string][] = [
               <a href="/download" class="btn btn-lg btn-primary">Coming soon</a>
             )
           }
-          {launch.reposPublic && <a href={site.repos.app} class="btn btn-lg btn-outline"><Icon name="code" />View the code</a>}
+          {launch.reposPublic && <a href={site.repos.app} target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline"><Icon name="code" />View the code<span class="vh"> (opens in a new tab)</span></a>}
         </div>
         <p class="hero-note">
           {launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
@@ -266,10 +276,27 @@ const faq: [string, string][] = [
         </div>
         {
           launch.reposPublic && (
-            <div class="os-btns">
-              <a href={site.repos.app} class="btn btn-navy">The app</a>
-              <a href={site.repos.client} class="btn btn-tonal">ScubaTalk SDK</a>
-            </div>
+            <ul class="os-repos">
+              {repos.map(([href, name, what]) => (
+                <li>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    <strong>
+                      {name}
+                      <Icon name="external" class="ico-sm" />
+                      <span class="vh"> (opens in a new tab)</span>
+                    </strong>
+                    <span>{what}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          launch.reposPublic && sdkDocs && (
+            <p class="os-docs">
+              <a href="/sdk" class="btn btn-tonal btn-sm">Read the ScubaTalk SDK docs</a>
+            </p>
           )
         }
       </div>
@@ -320,7 +347,11 @@ const faq: [string, string][] = [
       <nav aria-label="Footer" class="foot-links">
         <a href="/download">Download</a>
         <a href="/privacy">Privacy</a>
-        {launch.reposPublic && <a href={site.repos.app}>GitHub</a>}
+        {launch.reposPublic && (
+          <a href={site.repos.app} target="_blank" rel="noopener noreferrer">
+            GitHub<span class="vh"> (opens in a new tab)</span>
+          </a>
+        )}
         {sdkDocs && <a href="/sdk">Developers</a>}
         <a href="/terms">Terms</a>
         <a href="/support">Support</a>
@@ -600,6 +631,41 @@ const faq: [string, string][] = [
   .more-grid .tile {
     margin: 0 auto 12px;
   }
+  /* Hover lifts a tile and its icon a touch; leaving is quicker than arriving.
+     `translate`/`scale` rather than `transform`, which the entrance animation holds. */
+  .more-grid li,
+  .more-grid .tile {
+    transition:
+      translate 150ms cubic-bezier(0.23, 1, 0.32, 1),
+      scale 150ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .more-grid li:hover {
+      box-shadow:
+        0 0 0 1px rgba(15, 35, 60, 0.05),
+        0 10px 24px rgba(15, 35, 60, 0.1);
+    }
+    .more-grid li:hover,
+    .more-grid li:hover .tile {
+      transition-duration: 200ms;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      .more-grid li:hover {
+        translate: 0 -2px;
+      }
+      .more-grid li:hover .tile {
+        scale: 1.04;
+      }
+    }
+    @media (hover: none) {
+      .more-grid li:active {
+        scale: 0.98;
+      }
+    }
+  }
   /* Tiles rise in as they scroll into view; every other one a step behind. */
   @supports (animation-timeline: view()) {
     .more-grid li {
@@ -705,7 +771,6 @@ const faq: [string, string][] = [
     .gal {
       mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
       scroll-timeline: --gal-x inline;
-      view-timeline: --gal-y block;
       animation-name: gal-edges;
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -718,21 +783,6 @@ const faq: [string, string][] = [
       animation-fill-mode: both;
       animation-timeline: --gal-x;
       animation-range: 0px 160px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      /* One peek to the left and back as the strip comes into view. */
-      .gal figure {
-        animation-name: gal-peek;
-        animation-timing-function: ease-in-out;
-        animation-fill-mode: both;
-        animation-timeline: --gal-y;
-        animation-range: cover 15% cover 55%;
-      }
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .gal-hint :global(.ico) {
-      animation: nudge 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
     }
   }
   @keyframes gal-edges {
@@ -750,24 +800,9 @@ const faq: [string, string][] = [
       --fade-r: 0px;
     }
   }
-  @keyframes gal-peek {
-    50% {
-      transform: translateX(-32px);
-    }
-  }
   @keyframes fade-out {
     to {
       opacity: 0;
-    }
-  }
-  @keyframes nudge {
-    0%,
-    40%,
-    100% {
-      transform: none;
-    }
-    20% {
-      transform: translateX(4px);
     }
   }
   .gal figure {
@@ -893,10 +928,51 @@ const faq: [string, string][] = [
     font-size: 1.0625rem;
     color: var(--ink-2);
   }
-  .os-btns {
-    display: flex;
-    flex-wrap: wrap;
+  .os-repos {
+    flex: 1 1 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 10px;
+  }
+  .os-repos a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    min-height: 44px;
+    padding: 14px 18px;
+    border-radius: var(--radius-input);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+  .os-repos a:hover {
+    background: var(--container);
+  }
+  .os-repos strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy);
+  }
+  .os-repos :global(.ico-sm) {
+    width: 16px;
+    height: 16px;
+    color: var(--ink-3);
+  }
+  .os-repos span {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .os .os-docs {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 0.9375rem;
   }
 
   /* Download band */
