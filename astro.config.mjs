@@ -70,6 +70,11 @@ async function sdkDocsIntegrations() {
       description: "Docs for scubatalk-client, the unofficial TypeScript SDK for ScubaBoard.",
       logo: { src: "./src/assets/brand/scubatalk-symbol.svg" },
       favicon: "/favicon.svg",
+      // Starlight sets twitter:card to summary_large_image but has no image of its own.
+      head: ["og:image", "twitter:image"].map((name) => ({
+        tag: "meta",
+        attrs: { [name.startsWith("og:") ? "property" : "name"]: name, content: `${site.url}/og-image-1200x630.png` },
+      })),
       // The site's own 404 page stays in charge.
       disable404Route: true,
       social:
@@ -125,7 +130,10 @@ async function sdkDocsIntegrations() {
           const html = (d) => readdirSync(d, { recursive: true, encoding: "utf8" }).map((f) => `${d}/${f}`);
           for (const file of [...html(new URL("sdk", dir).pathname), new URL("sdk.html", dir).pathname]) {
             if (!file.endsWith(".html")) continue;
-            for (const [, attrs, body] of readFileSync(file, "utf8").matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+            // With build.format "preserve", Starlight's canonical and og:url end in ".html", which Cloudflare redirects.
+            const page = readFileSync(file, "utf8").replace(/(https:\/\/scubatalk\.app\/sdk[^"]*?)\.html"/g, '$1"');
+            writeFileSync(file, page);
+            for (const [, attrs, body] of page.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
               if (!/\bsrc=|application\/ld\+json/.test(attrs))
                 hashes.add(`'sha256-${createHash("sha256").update(body).digest("base64")}'`);
             }

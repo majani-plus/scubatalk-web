@@ -4,7 +4,7 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "../styles/global.css";
 import jakartaUrl from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2?url";
 import interUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import { site } from "../site.config";
+import { appStoreId, launch, site } from "../site.config";
 
 interface Props {
   title: string;
@@ -28,6 +28,7 @@ const ogAlt = "ScubaTalk: the ScubaBoard forums, made for your phone. Free, open
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#17375C" />
+    {launch.appStoreLive && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

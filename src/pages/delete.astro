@@ -16,14 +16,14 @@ import { site } from "../site.config";
   <h2>Remove what the app stores</h2>
   <ul>
     <li>
-      In the app, open Me → Settings and tap <strong>Sign out and erase local data</strong>. This logs you out, erases cached pages, drafts, blocks, word filters and notification keys from the phone, and removes your push notification registration from our relay and from ScubaBoard. Your app settings, such as appearance and text size, are kept.
+      In the app, open Me → Settings and tap <strong>Sign out and erase local data</strong>. This logs you out, erases temporary copies of pages, drafts, blocks, word filters and notification keys from the phone, and turns off notifications with us and with ScubaBoard. Your app settings, such as appearance and text size, are kept.
     </li>
-    <li>Or uninstall the app, which removes what it stored. On iPhone, sign out first, so your notification keys and registration in the Keychain are removed too.</li>
+    <li>Or uninstall the app, which removes what it stored. On iPhone, sign out first, so your notification keys and sign-up, kept in the iPhone Keychain, are removed too.</li>
   </ul>
 
   <h2>Push notifications</h2>
   <p>
-    Our relay stores only your phone's push token and platform, never your username or messages. The record is deleted when you turn notifications off or sign out (if you're offline, the app finishes this the next time it starts). If you uninstall without signing out, it's deleted the next time ScubaBoard sends you a notification and Apple or Google report that the token no longer works. Notifications waiting for your phone to fetch them are encrypted, and deleted once fetched or 15 minutes after the most recent one.
+    If you turn on notifications, our notification service keeps only a code from Apple or Google that lets them deliver notifications to your phone, and whether it's an iPhone or Android phone. It never keeps your username or messages. The record is deleted when you turn notifications off or sign out (if you're offline, the app finishes this the next time it starts). If you uninstall without signing out, it's deleted the next time ScubaBoard sends you a notification and Apple or Google tell us the code no longer works. Notifications waiting for your phone are scrambled so we can't read them, and are deleted once your phone collects them or 15 minutes after the most recent one.
   </p>
 
   <h2>Crash reports</h2>

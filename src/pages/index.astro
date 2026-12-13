@@ -16,19 +16,27 @@ import Base from "../layouts/Base.astro";
 import { launch, sdkDocs, site } from "../site.config";
 
 const description =
-  "Read and post on ScubaBoard from a calm, native app for iPhone and Android. Free, open source (MIT), no tracking. An unofficial community project, not affiliated with ScubaBoard.";
+  "Read and post on the ScubaBoard scuba diving forums from your iPhone or Android phone. Free, open source, no tracking. Unofficial: not affiliated with ScubaBoard.";
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "ScubaTalk",
-  description,
-  operatingSystem: "Android, iOS",
-  applicationCategory: "SocialNetworkingApplication",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  license: "https://opensource.org/licenses/MIT",
-  publisher: { "@type": "Organization", name: site.publisher },
-  url: site.url,
+  "@graph": [
+    // Site name in Google results (home page only).
+    { "@type": "WebSite", name: "ScubaTalk", alternateName: ["scubatalk.app"], url: `${site.url}/` },
+    {
+      "@type": "MobileApplication",
+      name: "ScubaTalk",
+      description,
+      operatingSystem: "Android, iOS",
+      applicationCategory: "SocialNetworkingApplication",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      isAccessibleForFree: true,
+      license: "https://opensource.org/licenses/MIT",
+      publisher: { "@type": "Organization", name: site.publisher },
+      url: site.url,
+      ...(launch.reposPublic && { sameAs: [site.repos.app] }),
+    },
+  ],
 };
 
 const featSizes = "(max-width: 846px) 220px, (max-width: 1154px) 26vw, 300px";
@@ -64,16 +72,44 @@ const promises = [
   ["pulse", "Gentle on ScubaBoard's servers."],
 ] as const;
 
-const faq = [
-  ["Is this the official ScubaBoard app?", "No. It's an independent community project, not affiliated with or endorsed by ScubaBoard."],
-  ["Do I need a new account?", "No. Use your ScubaBoard login, or browse as a guest."],
-  ["Is my password safe?", null],
-  ["Does it collect any data?", "No ads, no analytics, no tracking. Crash reports, which leave out your username and posts, are on by default; turn them off in Settings. If you turn on push notifications, our relay stores your phone's push token. The privacy policy has the details."],
-  ["Is it really free?", "Yes. No price, no in-app purchases, no subscriptions."],
-] as const;
+const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+// Answers are trusted HTML, written here.
+const faq: [string, string][] = [
+  [
+    "Is there a ScubaBoard app?",
+    "ScubaTalk is an unofficial one: a free app for reading and posting on the ScubaBoard forums from your phone. It's a community project, not made by, affiliated with or endorsed by ScubaBoard.",
+  ],
+  [
+    "Does ScubaTalk work on iPhone and Android?",
+    launch.apkAvailable
+      ? "Yes. Android is ready to download now, and the iPhone version is coming to the App Store soon."
+      : "Yes, it's made for both. It isn't out yet: Android comes first, then iPhone.",
+  ],
+  [
+    "Do I need a ScubaBoard account?",
+    "Not to read: you can browse as a guest. To post, reply, send messages or get notifications, log in with your ScubaBoard account. There's no separate ScubaTalk account.",
+  ],
+  [
+    "Is my password safe?",
+    `It goes straight to scubaboard.com over a secure, encrypted connection. We never see it, and the app doesn't store it. ${link("/privacy", "Privacy policy")}`,
+  ],
+  [
+    "Does it collect any data?",
+    `No ads, no analytics and no tracking. If something goes wrong in the app, it sends us a short report about the problem, without your username or posts, so we can fix it. That's on by default, and you can turn it off in Settings. If you turn on notifications, ScubaTalk keeps a code that lets Apple or Google deliver them to your phone. The notifications themselves are scrambled so that only your phone can read them, not us. ${link("/privacy", "Privacy policy")}`,
+  ],
+  ["Is ScubaTalk free?", "Yes. No price, no in-app purchases, no subscriptions."],
+  ...(launch.reposPublic
+    ? ([
+        [
+          "Can I see the code?",
+          `Yes. ScubaTalk is open source under the MIT License, so anyone can read the code, build the app themselves or help improve it. It's all on GitHub: ${link(site.repos.app, "the app")}, ${link(site.repos.web, "this website")}, ${link(site.repos.relay, "the notification service")} and ${link(site.repos.client, "the ScubaTalk SDK")}${sdkDocs ? ` (${link("/sdk", "developer docs")})` : ""}. Contributions are welcome: start with the ${link(`${site.repos.app}/blob/main/CONTRIBUTING.md`, "contributing guide")}.`,
+        ],
+      ] as [string, string][])
+    : []),
+];
 ---
 
-<Base title="ScubaTalk: a free, open-source app for the ScubaBoard forums" description={description} path="/" jsonLd={jsonLd}>
+<Base title="ScubaTalk: free unofficial ScubaBoard app for iPhone and Android" description={description} path="/" jsonLd={jsonLd}>
   <header class="site-header dark">
     <Nav
       links={[
@@ -225,7 +261,7 @@ const faq = [
         <div class="os-copy">
           <h2 id="os-h">Open source · MIT</h2>
           <p>
-            {launch.reposPublic ? "Read the code, report a bug or send a pull request." : "The code will be published on GitHub, under the MIT licence, when the app launches."}
+            {launch.reposPublic ? "Read the code, report a bug or suggest a change." : "The code will be published on GitHub, under the MIT licence, when the app launches."}
           </p>
         </div>
         {
@@ -267,13 +303,7 @@ const faq = [
                 {q}
                 <Icon name="chevron" />
               </summary>
-              {a ? (
-                <p>{a}</p>
-              ) : (
-                <p>
-                  It goes straight to scubaboard.com over an encrypted connection. We never see it, and the app doesn't store it. <a href="/privacy">Privacy policy</a>
-                </p>
-              )}
+              <p set:html={a} />
             </details>
           ))
         }

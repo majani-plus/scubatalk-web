@@ -9,11 +9,18 @@ export const launch = {
   reposPublic: true,
   /** The SDK repo (scubatalk-client) is public: turns on the /sdk docs and links to the SDK repo. */
   sdkPublic: true,
+  /** ScubaTalk is live on the App Store: shows Safari's Smart App Banner on iPhone (`appStoreId`). */
+  appStoreLive: false,
 };
+
+/** App Store ID, for the Smart App Banner. (Chrome's Play install prompt needs client JS and a CSP exception, so the site has none.) */
+export const appStoreId = "6840903232";
 
 const github = {
   app: "https://github.com/majani-plus/scubatalk-app",
   client: "https://github.com/majani-plus/scubatalk-client",
+  web: "https://github.com/majani-plus/scubatalk-web",
+  relay: "https://github.com/majani-plus/scubatalk-push-relay",
 };
 /** "owner/name" of the app repo, for the release lookup. */
 export const appRepoPath = new URL(github.app).pathname;

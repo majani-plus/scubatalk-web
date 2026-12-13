@@ -54,7 +54,7 @@ Everything works offline: if the GitHub release lookup fails, the build carries 
 | `/child-safety` | `src/pages/child-safety.astro` |
 | 404             | `src/pages/404.astro`          |
 
-Shared pieces live in `src/layouts/` (`Base.astro` for the head, SEO and fonts; `Doc.astro` for the legal and help pages) and `src/components/`. The design tokens are CSS custom properties in `src/styles/global.css`. Static files such as the favicons, OG image, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `status.json` and `_headers` are in `public/`.
+Shared pieces live in `src/layouts/` (`Base.astro` for the head, SEO and fonts; `Doc.astro` for the legal and help pages) and `src/components/`. The design tokens are CSS custom properties in `src/styles/global.css`. Static files such as the favicons, OG image, `robots.txt`, `site.webmanifest`, `status.json` and `_headers` are in `public/`. The sitemap (`sitemap-index.xml`) is generated at build time, and `/llms.txt` comes from `src/pages/llms.txt.ts`.
 
 ## Configuration
 
