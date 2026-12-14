@@ -36,6 +36,20 @@ async function sdkDocsIntegrations() {
     throw new Error(`SDK docs: ${lib} is missing. Run \`git submodule update --init\` or set SDK_DOCS_SRC.`);
   }
   const editBase = `${site.repos.client}/edit/main`;
+  // The docs describe the SDK commit the submodule pins: show its version, and link source to its
+  // release tag (v0.8.1) when it's exactly a release, else to the commit (labelled as unreleased).
+  const { version } = JSON.parse(readFileSync(`${lib}/package.json`, "utf8"));
+  const git = (cmd) => {
+    try {
+      return execSync(cmd, { cwd: lib, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    } catch {
+      return "";
+    }
+  };
+  const tag = git("git describe --tags --exact-match HEAD");
+  const sha = git("git rev-parse HEAD");
+  const sdkRevision = tag || sha;
+  const sdkLabel = tag ? tag : `v${version}+${sha.slice(0, 7)} (unreleased)`;
   const withFrontmatter = (md, extra) => md.replace(/^---\n/, `---\n${extra}`);
   // ./reading.md#x -> /sdk/guides/reading#x, ./index.md -> /sdk (they stay valid links on GitHub too).
   const siteLinks = (md) =>
@@ -66,7 +80,7 @@ async function sdkDocsIntegrations() {
 
   return [
     starlight({
-      title: "ScubaTalk SDK",
+      title: `ScubaTalk SDK ${sdkLabel}`,
       description: "Docs for scubatalk-sdk, the unofficial TypeScript SDK for ScubaBoard.",
       logo: { src: "./src/assets/brand/scubatalk-symbol.svg" },
       favicon: "/favicon.svg",
@@ -108,7 +122,7 @@ async function sdkDocsIntegrations() {
             basePath: `${lib}/src`,
             ...((launch.sdkPublic || launch.reposPublic) && {
               disableGit: true,
-              gitRevision: execSync("git rev-parse HEAD", { cwd: lib, encoding: "utf8" }).trim(),
+              gitRevision: sdkRevision,
               sourceLinkTemplate: `${site.repos.client}/blob/{gitRevision}/src/{path}#L{line}`,
             }),
           },
