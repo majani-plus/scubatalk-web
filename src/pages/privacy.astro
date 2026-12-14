@@ -182,46 +182,15 @@ const toc = [
 
       <h2 id="feedback">The feedback board</h2>
       <p>
-        feedback.scubatalk.app is where you can suggest ideas, report issues (problems with the app), comment and vote. Using it is optional and needs no account. The app's "Suggest an idea" and "Report a problem" open it in your browser. We use what's posted there only to decide what to build and fix, and to update each post's status (for example Planned, Shipped or Fixed).
+        feedback.scubatalk.app is where you can suggest ideas, report issues, comment and vote. It's optional and needs no account; the app's "Suggest an idea" and "Report a problem" open it in your browser. In short:
       </p>
-      <h3>What's public, and what only we see</h3>
       <ul>
-        <li>
-          <strong>Public</strong>: the title and description of ideas and issues, an issue's kind of problem and steps to see it, the name you choose to show (or "Anonymous"), comments, votes and each post's status. Don't include personal details you don't want others to see.
-        </li>
-        <li>
-          <strong>Only our team</strong>: screenshots or videos attached to an issue (up to 5), and its device details. When you report from the app, the app fills these in with the app version, phone model and system version; on the web, the board guesses them from your browser. You can change them before sending, and nothing is stored unless you send. Our team's admin area is behind a login, and files are only served after an access check.
-        </li>
-        <li>
-          <strong>You</strong>: you can see your own device details and files from the browser you reported from, or from any browser signed in with the same confirmed email. Signing in means clicking a link we email you; there's no password.
-        </li>
-        <li>
-          <strong>Alerts to us</strong>: new posts and comments are emailed to our team inbox with their title and text, never your email, device details or files.
-        </li>
+        <li>Titles, descriptions, steps, comments, votes and the name you choose to show are public. Screenshots, videos and device details on an issue are seen only by our team and you. When you report from the app, it fills in the app version, phone model and system version, which you can change before sending.</li>
+        <li>Your email is optional, encrypted and never shown. It's used only to confirm it's yours, sign you in, and tell you when something you follow ships.</li>
+        <li>The board uses a few cookies of its own, Cloudflare's bot check (Turnstile), and Cloudflare Web Analytics, which counts page views without cookies. It keeps your IP address only as a scrambled hash, for 30 days.</li>
+        <li>"Delete my data", on the board's My activity page or in any of its emails, removes your email, files, device details and name.</li>
       </ul>
-      <h3>Your email, if you give one</h3>
-      <p>
-        It's optional, never shown, and stored encrypted. We send only three kinds of email: a one-time confirmation, sign-in links when you ask for them, and one email when a post you follow is Shipped or Fixed. Never marketing, and we don't share or sell it. Every update email lets you unsubscribe from that post, stop all ScubaTalk emails, or delete your address, in one click.
-      </p>
-      <h3>Cookies and scripts</h3>
-      <ul>
-        <li>Three cookies, all the board's own: a random visitor ID (1 year), so you can edit your own posts and votes count once; a "passed the bot check" cookie (7 days); and your language choice (1 year), only if you pick one.</li>
-        <li>Cloudflare Turnstile, a bot check, loads only when you start filling in a form. It looks at signals from your browser, under Cloudflare's privacy policy.</li>
-        <li>Cloudflare Web Analytics counts page views on the board. It uses no cookies and doesn't track you across sites.</li>
-        <li>No advertising scripts or other trackers. Fonts are served by the board itself.</li>
-      </ul>
-      <h3>Your IP address</h3>
-      <p>It's never stored as it is. The board keeps a scrambled (keyed hash) form, to limit spam and abuse, and deletes it after 30 days.</p>
-      <h3>Where it's kept, and for how long</h3>
-      <ul>
-        <li>The board runs on Cloudflare. Posts, comments, votes and email records are stored in Cloudflare's Eastern Europe region, and screenshots and videos in Western Europe.</li>
-        <li>The same system runs feedback boards for other Majani Plus apps. Each record belongs to one app, and the same email on two apps is kept as two unrelated records.</li>
-        <li>Posts and comments stay until they're deleted. You can edit or delete your own for 30 minutes after posting; after that, you can still delete them while signed in with a confirmed email. We can hide or delete any post.</li>
-        <li>Unconfirmed emails are deleted after 7 days. A confirmed email is deleted after 90 days without use (signing in, confirming, following a post or visiting while signed in) when it isn't following anything still open. Sign-in links expire within about a day, and the log of emails sent is deleted after 30 days.</li>
-        <li>
-          "Delete my data", on the board's My activity page or in any update email, removes your email and follows, your sign-in links and email log, the screenshots and device details on your issues, and your name on your posts and comments. The text of your posts stays, shown as Anonymous.
-        </li>
-      </ul>
+      <p>The board has its own privacy policy with the full details: <a href={`${site.feedback}/privacy`}>feedback.scubatalk.app/privacy</a>.</p>
 
       <h2 id="choices">Your choices and rights</h2>
       <ul>
