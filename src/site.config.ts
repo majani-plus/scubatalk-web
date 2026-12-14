@@ -39,6 +39,8 @@ export const site = {
   name: "ScubaTalk",
   publisher: "Majani Plus LLC",
   email: "hello@scubatalk.app",
+  /** Public feedback board: ideas, bug reports and the roadmap. */
+  feedback: "https://feedback.scubatalk.app",
   scubaboard: "https://scubaboard.com",
   repos: github,
   // The APK details are read at build time from the latest GitHub release of
