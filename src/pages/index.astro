@@ -574,11 +574,14 @@ const faq: [string, string][] = [
       .feat + .feat {
         box-shadow: 0 -16px 24px -12px rgba(11, 26, 46, 0.22); /* no side halo for the clip to cut */
       }
-      /* Each card's third of the section, ending as the next card lands. */
+      /* Each card tucks from its own third of the section until the last card lands, so the
+         back card keeps shrinking under the middle one and the stack reads as a deck
+         (back 0.90, middle 0.95, front 1). */
       .feat:not(:last-child),
       .feat:not(:last-child)::after {
         --tuck-from: calc(var(--i) * 33.33%);
-        --tuck-to: calc((var(--i) + 1) * 33.33% - var(--stack-top) - (var(--i) + 1) * var(--stack-step));
+        --tuck-to: calc(2 * 33.33% - var(--stack-top) - 2 * var(--stack-step));
+        --tuck-scale: calc(1 - (2 - var(--i)) * 0.05);
         animation-name: feat-tuck;
         animation-timing-function: linear;
         animation-fill-mode: both;
@@ -604,7 +607,7 @@ const faq: [string, string][] = [
       clip-path: inset(-60px -60px 0 -60px); /* room for the shadows */
     }
     to {
-      transform: scale(0.95);
+      transform: scale(var(--tuck-scale, 0.95));
       clip-path: inset(-60px -60px 50% -60px);
     }
   }
