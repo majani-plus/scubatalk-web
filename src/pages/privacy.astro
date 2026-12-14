@@ -8,7 +8,7 @@ import { githubLink, legal, privacy, site } from "../site.config";
 const short = [
   "ScubaTalk is an unofficial app for the ScubaBoard forums. ScubaBoard holds your account and everything posted there. We don't.",
   "The app talks straight to ScubaBoard. Your password goes only to ScubaBoard, and the app doesn't store it.",
-  "No ads, no analytics, no tracking. We don't sell or share data.",
+  "The app has no ads, no analytics and no tracking. We don't sell or share data.",
   "Crash reports are on by default. They leave out your username and posts, and you can turn them off in Settings.",
   "Notifications are optional. ScubaBoard scrambles each one so only your phone can read it; our small delivery service passes it to Apple or Google without being able to read it.",
   "What the app keeps, it keeps on your phone. Signing out erases your session, cache, drafts, blocks and filters.",
@@ -150,7 +150,7 @@ const toc = [
       </p>
       <h3>Email</h3>
       <p>
-        If you email us, including a report the app opens in your email app, we receive your email address and message, and use them only to reply and to handle reports.
+        If you email us, including a report the app opens in your email app, we receive your email address and message, and use them only to reply and to handle reports. Our email is hosted by Google Workspace.
       </p>
 
       <h2 id="not">What we never collect</h2>
@@ -167,7 +167,8 @@ const toc = [
         <li><strong>ScubaBoard</strong>: everything you read and post, your account, and the notifications it sends. Their privacy policy and terms apply.</li>
         <li><strong>Apple and Google</strong>: app downloads, and notification delivery if you turn it on.</li>
         <li><strong>Sentry</strong>: crash reports from the app, if left on, and error reports from the notification relay. Stored in the EU (Germany).</li>
-        <li><strong>Cloudflare</strong>: hosting for this website, the app status file, the notification relay and the feedback board, including its bot check (Turnstile) and its emails.</li>
+        <li><strong>Cloudflare</strong>: hosting for this website, the app status file, the notification relay and the feedback board, including the board's storage, its emails, its bot check (Turnstile) and its page-view counts (Web Analytics).</li>
+        <li><strong>Google Workspace</strong>: our email inbox, including the feedback board's alerts to our team.</li>
         <li>
           <strong>Other websites</strong>: images and video previews in posts load from wherever they're hosted, usually ScubaBoard and sometimes other sites, such as YouTube. Links to other sites open in an in-app browser.
         </li>
@@ -176,31 +177,51 @@ const toc = [
 
       <h2 id="site">This website</h2>
       <p>
-        scubatalk.app doesn't use cookies, analytics or trackers. Our hosting provider, Cloudflare, may keep standard request logs, such as IP address and browser type, for security and reliability, under its own privacy policy. We don't keep request logs ourselves, for this website or for the relay.
+        scubatalk.app doesn't use cookies, analytics or trackers. (The feedback board is a separate site, covered above.) Our hosting provider, Cloudflare, may keep standard request logs, such as IP address and browser type, for security and reliability, under its own privacy policy. We don't keep request logs ourselves, for this website or for the relay.
       </p>
 
       <h2 id="feedback">The feedback board</h2>
       <p>
-        feedback.scubatalk.app is where you can suggest ideas, report issues (problems with the app), comment and vote. Using it is optional and needs no account. The app's "Suggest an idea" and "Report a problem" open it in your browser. We use what's posted there only to decide what to build and fix, and to update each post's status (for example Planned, Shipped or Fixed). We may get an email alert when something new is posted.
+        feedback.scubatalk.app is where you can suggest ideas, report issues (problems with the app), comment and vote. Using it is optional and needs no account. The app's "Suggest an idea" and "Report a problem" open it in your browser. We use what's posted there only to decide what to build and fix, and to update each post's status (for example Planned, Shipped or Fixed).
       </p>
+      <h3>What's public, and what only we see</h3>
       <ul>
         <li>
-          <strong>What's public</strong>: the title and description of ideas and issues (for an issue, also the kind of problem and the steps to see it), comments, and the name you choose to show (or "Anonymous"). Don't include personal details you don't want others to see.
+          <strong>Public</strong>: the title and description of ideas and issues, an issue's kind of problem and steps to see it, the name you choose to show (or "Anonymous"), comments, votes and each post's status. Don't include personal details you don't want others to see.
         </li>
         <li>
-          <strong>What only we see</strong>: screenshots or videos attached to an issue, and its device details: the app version, phone model and system version when you report from the app, or your browser and system otherwise. You can change them before sending. You can see your own too.
+          <strong>Only our team</strong>: screenshots or videos attached to an issue (up to 5), and its device details. When you report from the app, the app fills these in with the app version, phone model and system version; on the web, the board guesses them from your browser. You can change them before sending, and nothing is stored unless you send. Our team's admin area is behind a login, and files are only served after an access check.
         </li>
         <li>
-          <strong>Your email, if you give one</strong>: it's never shown to anyone. We use it only to confirm it's yours and to email you when something you posted or followed ships. Every email has links to unsubscribe and to delete your address. Addresses are stored encrypted, and unconfirmed ones are deleted after 7 days.
+          <strong>You</strong>: you can see your own device details and files from the browser you reported from, or from any browser signed in with the same confirmed email. Signing in means clicking a link we email you; there's no password.
         </li>
         <li>
-          <strong>Two cookies</strong>: a random visitor ID, kept for a year, so you can edit your own posts and votes count once, and a "human" cookie for 7 days after Cloudflare's bot check (Turnstile), so you aren't asked again each time. The bot check itself runs on Cloudflare and looks at signals from your browser, under Cloudflare's privacy policy. There are no analytics or advertising cookies.
-        </li>
-        <li>
-          <strong>Your IP address</strong>: kept only in scrambled (hashed) form, to limit spam and abuse, and cleared after 30 days.
+          <strong>Alerts to us</strong>: new posts and comments are emailed to our team inbox with their title and text, never your email, device details or files.
         </li>
       </ul>
-      <p>You can delete your own posts for 30 minutes after posting, and after that if you've confirmed your email. To delete anything else, email us.</p>
+      <h3>Your email, if you give one</h3>
+      <p>
+        It's optional, never shown, and stored encrypted. We send only three kinds of email: a one-time confirmation, sign-in links when you ask for them, and one email when a post you follow is Shipped or Fixed. Never marketing, and we don't share or sell it. Every update email lets you unsubscribe from that post, stop all ScubaTalk emails, or delete your address, in one click.
+      </p>
+      <h3>Cookies and scripts</h3>
+      <ul>
+        <li>Three cookies, all the board's own: a random visitor ID (1 year), so you can edit your own posts and votes count once; a "passed the bot check" cookie (7 days); and your language choice (1 year), only if you pick one.</li>
+        <li>Cloudflare Turnstile, a bot check, loads only when you start filling in a form. It looks at signals from your browser, under Cloudflare's privacy policy.</li>
+        <li>Cloudflare Web Analytics counts page views on the board. It uses no cookies and doesn't track you across sites.</li>
+        <li>No advertising scripts or other trackers. Fonts are served by the board itself.</li>
+      </ul>
+      <h3>Your IP address</h3>
+      <p>It's never stored as it is. The board keeps a scrambled (keyed hash) form, to limit spam and abuse, and deletes it after 30 days.</p>
+      <h3>Where it's kept, and for how long</h3>
+      <ul>
+        <li>The board runs on Cloudflare. Posts, comments, votes and email records are stored in Cloudflare's Eastern Europe region, and screenshots and videos in Western Europe.</li>
+        <li>The same system runs feedback boards for other Majani Plus apps. Each record belongs to one app, and the same email on two apps is kept as two unrelated records.</li>
+        <li>Posts and comments stay until they're deleted. You can edit or delete your own for 30 minutes after posting; after that, you can still delete them while signed in with a confirmed email. We can hide or delete any post.</li>
+        <li>Unconfirmed emails are deleted after 7 days. A confirmed email is deleted after 90 days without use (signing in, confirming, following a post or visiting while signed in) when it isn't following anything still open. Sign-in links expire within about a day, and the log of emails sent is deleted after 30 days.</li>
+        <li>
+          "Delete my data", on the board's My activity page or in any update email, removes your email and follows, your sign-in links and email log, the screenshots and device details on your issues, and your name on your posts and comments. The text of your posts stays, shown as Anonymous.
+        </li>
+      </ul>
 
       <h2 id="choices">Your choices and rights</h2>
       <ul>
@@ -208,7 +229,7 @@ const toc = [
         <li>Choose what ScubaBoard shows about you, such as your online status, in Settings → Privacy.</li>
         <li>Sign out and erase local data, or uninstall the app. See <a href="/delete">deleting your data</a>.</li>
         <li>To ask about or delete crash reports from your device, email us with the approximate date and device model.</li>
-        <li>To delete your posts, attachments or email from the feedback board, use the links in its emails or email us.</li>
+        <li>On the feedback board, use "Delete my data" (on My activity or in any update email), or email us.</li>
         <li>For your ScubaBoard account and content, contact ScubaBoard.</li>
       </ul>
       <p>
