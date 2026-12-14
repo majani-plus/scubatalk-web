@@ -92,6 +92,7 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
           <li><span>4</span><p><strong>Log in</strong> with ScubaBoard, or browse as a guest.</p></li>
         </ol>
         <p class="updating">Updating? Install the new APK over the old one. You stay logged in.</p>
+        <p class="updating">Already have ScubaTalk from Google Play? Google signs Play installs with its own key, so the APK can't install over it (or the other way round). Uninstall first, then log in again.</p>
       </div>
       <div class="code-cards">
         <div class="code-card card">
@@ -103,7 +104,7 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
         <div class="code-card card">
           <h3>Build it yourself</h3>
           <p>Needs Bun, Node and the Android SDK.</p>
-          <pre tabindex="0">git clone --recurse-submodules {site.repos.app}
+          <pre tabindex="0">git clone {site.repos.app}
 cd {appName} &amp;&amp; bun install
 bun run android</pre>
         </div>

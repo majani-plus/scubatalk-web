@@ -4,7 +4,7 @@
 /** Pre-launch switches. Flip each one when it becomes true. */
 export const launch = {
   /** A signed APK is attached to a public GitHub release. */
-  apkAvailable: false,
+  apkAvailable: true,
   /** The app, website and relay repos are public on GitHub. Until then, no GitHub links to them are shown. */
   reposPublic: true,
   /** The SDK repo (scubatalk-sdk) is public: turns on the /sdk docs and links to the SDK repo. */
@@ -47,10 +47,10 @@ export const site = {
   // `repos.app` (see src/release.ts). These are used only when that fails
   // (repo private, no release yet, offline build). `null` = show fallback text.
   apkFallback: {
-    version: null as string | null, // TODO(owner): e.g. "v1.0.0"
-    size: null as string | null, // TODO(owner): e.g. "38 MB"
-    date: null as string | null, // TODO(owner): e.g. "1 December 2026"
-    sha256: null as string | null, // TODO(owner): hex digest of the APK
+    version: "v1.0.0" as string | null,
+    size: "125 MB" as string | null,
+    date: "14 December 2026" as string | null,
+    sha256: "6d5637416e060aee282f5ab0fb6461a653dfd70ea489d42bca7aca0215722ea4" as string | null,
   },
   // Not available from the GitHub API, so set it by hand.
   minAndroid: "Android 7.0" as string | null, // Expo SDK 58 minSdk 24
