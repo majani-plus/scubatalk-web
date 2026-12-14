@@ -217,21 +217,40 @@ main {
   color: var(--on-container);
 }
 
-/* Phone frame */
+/* Phone frame, proportioned like an iPhone 17 Pro (402 pt wide screen, 62 pt screen corners,
+   125 x 37 pt Dynamic Island 11 pt from the top). Sizes are in cqw, a share of the frame's width,
+   so the shape stays right at every size. */
 .ph {
   flex: none;
-  border-radius: 44px;
-  padding: 9px;
+  container-type: inline-size;
+}
+.ph-body {
+  --bezel: 2.6cqw;
+  position: relative;
+  padding: var(--bezel);
+  border-radius: 17.2cqw;
   background: var(--deep);
   box-shadow:
     0 24px 60px rgba(11, 26, 46, 0.32),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.ph-body::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--bezel) + 2.6cqw);
+  left: 50%;
+  width: 29.5cqw;
+  height: 8.7cqw;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
 }
 .ph img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 36px;
+  border-radius: 14.6cqw;
 }
 
 /* Header, shared by every page */

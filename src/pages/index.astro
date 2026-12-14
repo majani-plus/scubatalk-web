@@ -156,7 +156,7 @@ const faq: [string, string][] = [
         <Phone
           class="hero-back"
           src={s04}
-          alt="A ScubaTalk thread with a red divider marking eight new posts since the last visit"
+          alt="A ScubaTalk thread with a red divider marking three new posts since the last visit"
           widths={[150, 270, 540]}
           sizes="(max-width: 790px) 150px, (max-width: 1420px) 19vw, 270px"
           priority
@@ -513,9 +513,12 @@ const faq: [string, string][] = [
   .feat :global(.ph) {
     width: clamp(220px, 26vw, 300px);
     margin: 0 auto -120px;
-    border-radius: 44px 44px 0 0;
   }
-  .feat-deep :global(.ph) {
+  .feat :global(.ph-body) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .feat-deep :global(.ph-body) {
     background: #1a3558;
   }
   .tile-action {
@@ -543,11 +546,21 @@ const faq: [string, string][] = [
         --stack-top: clamp(12px, 3vh, 32px);
         --stack-step: clamp(10px, 1.6vw, 20px);
         view-timeline: --stack block;
+        /* Equal card heights and one sticky line (the stagger is a translate), so every card
+           lets go at the same moment and the stack leaves in one piece instead of the back
+           card sliding off first. The empty last row holds the finished stack still for a
+           moment (sticky ignores padding, so it has to be content). */
+        grid-template-rows: 1fr 1fr 1fr auto;
+      }
+      .features::after {
+        content: "";
+        height: 30svh;
       }
       .feat {
         --i: 0;
         position: sticky;
-        top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+        top: var(--stack-top);
+        translate: 0 calc(var(--i) * var(--stack-step));
         /* Fits the screen, so nothing is covered before it's seen; the phone takes the cut. */
         max-height: calc(100svh - var(--stack-top) - 2 * var(--stack-step) - 16px);
         transform-origin: 50% 0;

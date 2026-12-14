@@ -15,6 +15,7 @@ const { src, alt, widths, sizes, class: cls, priority } = Astro.props;
 ---
 
 <div class:list={["ph", cls]}>
+  <div class="ph-body">
   <Picture
     src={src}
     alt={alt}
@@ -26,4 +27,5 @@ const { src, alt, widths, sizes, class: cls, priority } = Astro.props;
     fetchpriority={priority ? "high" : undefined}
     decoding="async"
   />
+  </div>
 </div>
