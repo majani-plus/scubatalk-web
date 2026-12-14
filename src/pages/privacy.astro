@@ -12,6 +12,7 @@ const short = [
   "Crash reports are on by default. They leave out your username and posts, and you can turn them off in Settings.",
   "Notifications are optional. ScubaBoard scrambles each one so only your phone can read it; our small delivery service passes it to Apple or Google without being able to read it.",
   "What the app keeps, it keeps on your phone. Signing out erases your session, cache, drafts, blocks and filters.",
+  "The feedback board is optional and needs no account. If you give an email there, it's never shown and is used only to tell you when something ships.",
 ];
 const toc = [
   ["short", "The short version"],
@@ -22,6 +23,7 @@ const toc = [
   ["not", "What we never collect"],
   ["others", "Other services involved"],
   ["site", "This website"],
+  ["feedback", "The feedback board"],
   ["choices", "Your choices and rights"],
   ["security", "Security"],
   ["kids", "Children"],
@@ -39,7 +41,7 @@ const toc = [
     <div class="wrap band">
       <h1 class="page-title">Privacy policy</h1>
       <p class="sub">
-        For the ScubaTalk app and scubatalk.app · {privacy.effectiveDate ? `Effective ${privacy.effectiveDate}` : "Draft, effective date to be announced"}
+        For the ScubaTalk app, scubatalk.app and feedback.scubatalk.app · {privacy.effectiveDate ? `Effective ${privacy.effectiveDate}` : "Draft, effective date to be announced"}
       </p>
     </div>
   </header>
@@ -156,7 +158,7 @@ const toc = [
         <li>Your ScubaBoard password, posts, messages or private profile details.</li>
         <li>Analytics, usage tracking, advertising identifiers or ad networks.</li>
         <li>Your contacts, or your location from the phone. (Crash reports can carry the approximate location described above.)</li>
-        <li>Your photos. The app opens your photos or camera only when you choose a picture to attach, and that picture goes to ScubaBoard, not to us.</li>
+        <li>Your photos. The app opens your photos or camera only when you choose a picture to attach, and that picture goes to ScubaBoard, not to us. (Screenshots you attach to a bug report on the feedback board do reach us; see below.)</li>
       </ul>
       <p>We don't sell, rent or share personal information, and we don't build profiles of you.</p>
 
@@ -165,7 +167,7 @@ const toc = [
         <li><strong>ScubaBoard</strong>: everything you read and post, your account, and the notifications it sends. Their privacy policy and terms apply.</li>
         <li><strong>Apple and Google</strong>: app downloads, and notification delivery if you turn it on.</li>
         <li><strong>Sentry</strong>: crash reports from the app, if left on, and error reports from the notification relay. Stored in the EU (Germany).</li>
-        <li><strong>Cloudflare</strong>: hosting for this website, the app status file and the notification relay.</li>
+        <li><strong>Cloudflare</strong>: hosting for this website, the app status file, the notification relay and the feedback board, including its bot check (Turnstile) and its emails.</li>
         <li>
           <strong>Other websites</strong>: images and video previews in posts load from wherever they're hosted, usually ScubaBoard and sometimes other sites, such as YouTube. Links to other sites open in an in-app browser.
         </li>
@@ -177,12 +179,36 @@ const toc = [
         scubatalk.app doesn't use cookies, analytics or trackers. Our hosting provider, Cloudflare, may keep standard request logs, such as IP address and browser type, for security and reliability, under its own privacy policy. We don't keep request logs ourselves, for this website or for the relay.
       </p>
 
+      <h2 id="feedback">The feedback board</h2>
+      <p>
+        feedback.scubatalk.app is where you can suggest ideas, report problems and vote. Using it is optional and needs no account. The app's "Suggest an idea" and "Report a problem" open it in your browser.
+      </p>
+      <ul>
+        <li>
+          <strong>What's public</strong>: the title and text of ideas, bug reports and comments, and the name you choose to show (or "Anonymous"). Don't include personal details you don't want others to see.
+        </li>
+        <li>
+          <strong>What only we see</strong>: screenshots or videos attached to a bug report, and the device details on it (the form fills these in from your browser, and you can change them). You can see your own too.
+        </li>
+        <li>
+          <strong>Your email, if you give one</strong>: it's never shown to anyone. We use it only to confirm it's yours and to email you when something you posted or followed ships. Every email has links to unsubscribe and to delete your address. Addresses are stored encrypted, and unconfirmed ones are deleted after 7 days.
+        </li>
+        <li>
+          <strong>Two cookies</strong>: a random visitor ID, kept for a year, so you can edit your own posts and votes count once, and a "human" cookie for 7 days after Cloudflare's bot check (Turnstile), so you aren't asked again each time. The bot check itself runs on Cloudflare and looks at signals from your browser, under Cloudflare's privacy policy. There are no analytics or advertising cookies.
+        </li>
+        <li>
+          <strong>Your IP address</strong>: kept only in scrambled (hashed) form, to limit spam and abuse, and cleared after 30 days.
+        </li>
+      </ul>
+      <p>You can delete your own posts for 30 minutes after posting, and after that if you've confirmed your email. To delete anything else, email us.</p>
+
       <h2 id="choices">Your choices and rights</h2>
       <ul>
         <li>Turn crash reports or push notifications off in Settings.</li>
         <li>Choose what ScubaBoard shows about you, such as your online status, in Settings → Privacy.</li>
         <li>Sign out and erase local data, or uninstall the app. See <a href="/delete">deleting your data</a>.</li>
         <li>To ask about or delete crash reports from your device, email us with the approximate date and device model.</li>
+        <li>To delete your posts, attachments or email from the feedback board, use the links in its emails or email us.</li>
         <li>For your ScubaBoard account and content, contact ScubaBoard.</li>
       </ul>
       <p>
