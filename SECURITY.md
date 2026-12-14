@@ -10,4 +10,4 @@ Relevant reports include:
 - Anything that could let someone change what `status.json` tells the app, or serve content from scubatalk.app that they don't control.
 - Dependency vulnerabilities that affect the built site.
 
-Problems in the app belong to [scubatalk-app](https://github.com/majani-plus/scubatalk-app/security), the SDK to [scubatalk-client](https://github.com/majani-plus/scubatalk-client/security), and push delivery to [scubatalk-push-relay](https://github.com/majani-plus/scubatalk-push-relay/security). If unsure, report here.
+Problems in the app belong to [scubatalk-app](https://github.com/majani-plus/scubatalk-app/security), the SDK to [scubatalk-sdk](https://github.com/majani-plus/scubatalk-sdk/security), and push delivery to [scubatalk-push-relay](https://github.com/majani-plus/scubatalk-push-relay/security). If unsure, report here.

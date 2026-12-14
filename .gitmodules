@@ -1,3 +1,3 @@
-[submodule "vendor/scubatalk-client"]
-	path = vendor/scubatalk-client
-	url = https://github.com/majani-plus/scubatalk-client.git
+[submodule "vendor/scubatalk-sdk"]
+	path = vendor/scubatalk-sdk
+	url = https://github.com/majani-plus/scubatalk-sdk.git

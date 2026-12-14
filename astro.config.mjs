@@ -22,8 +22,8 @@ export default defineConfig({
 });
 
 /**
- * Starlight docs at /sdk/ for scubatalk-client. The content lives in the library repo
- * (submodule at vendor/scubatalk-client, or SDK_DOCS_SRC for a sibling working copy):
+ * Starlight docs at /sdk/ for scubatalk-sdk. The content lives in the library repo
+ * (submodule at vendor/scubatalk-sdk, or SDK_DOCS_SRC for a sibling working copy):
  * docs/guides/*.md and CHANGELOG.md are copied into src/content/docs/sdk/ (gitignored),
  * and starlight-typedoc writes the API reference into src/content/docs/sdk/api/.
  */
@@ -31,7 +31,7 @@ async function sdkDocsIntegrations() {
   const { default: starlight } = await import("@astrojs/starlight");
   const { default: starlightTypeDoc, typeDocSidebarGroup } = await import("starlight-typedoc");
 
-  const lib = process.env.SDK_DOCS_SRC ?? "vendor/scubatalk-client";
+  const lib = process.env.SDK_DOCS_SRC ?? "vendor/scubatalk-sdk";
   if (!existsSync(`${lib}/src/index.ts`)) {
     throw new Error(`SDK docs: ${lib} is missing. Run \`git submodule update --init\` or set SDK_DOCS_SRC.`);
   }
@@ -61,13 +61,13 @@ async function sdkDocsIntegrations() {
   const changelogEdit = launch.sdkPublic || launch.reposPublic ? `editUrl: ${editBase}/CHANGELOG.md\n` : "";
   writeFileSync(
     `${out}/changelog.md`,
-    `---\ntitle: Changelog\ndescription: What changed in each version of scubatalk-client.\n${changelogEdit}---\n\n${changelog}`,
+    `---\ntitle: Changelog\ndescription: What changed in each version of scubatalk-sdk.\n${changelogEdit}---\n\n${changelog}`,
   );
 
   return [
     starlight({
       title: "ScubaTalk SDK",
-      description: "Docs for scubatalk-client, the unofficial TypeScript SDK for ScubaBoard.",
+      description: "Docs for scubatalk-sdk, the unofficial TypeScript SDK for ScubaBoard.",
       logo: { src: "./src/assets/brand/scubatalk-symbol.svg" },
       favicon: "/favicon.svg",
       // Starlight sets twitter:card to summary_large_image but has no image of its own.
@@ -81,7 +81,7 @@ async function sdkDocsIntegrations() {
         launch.sdkPublic || launch.reposPublic
           ? [
               { icon: "github", label: "GitHub", href: site.repos.client },
-              { icon: "npm", label: "npm", href: "https://www.npmjs.com/package/scubatalk-client" },
+              { icon: "npm", label: "npm", href: "https://www.npmjs.com/package/scubatalk-sdk" },
             ]
           : [],
       customCss: ["@fontsource-variable/inter", "@fontsource/plus-jakarta-sans/800.css", "./src/styles/starlight.css"],
@@ -102,6 +102,8 @@ async function sdkDocsIntegrations() {
             skipErrorChecking: true,
             excludeInternal: true,
             excludePrivate: true,
+            // Show the fields of inline option and return types ("WriteOptions & object" otherwise).
+            expandObjects: true,
             // "Defined in: client.ts:229" (basePath also sets the module names: index, testing), linked to the library commit the submodule pins once public.
             basePath: `${lib}/src`,
             ...((launch.sdkPublic || launch.reposPublic) && {

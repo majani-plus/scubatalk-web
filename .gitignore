@@ -7,5 +7,5 @@ dist/
 .DS_Store
 *.log
 
-# SDK docs, copied/generated at build time from vendor/scubatalk-client (astro.config.mjs)
+# SDK docs, copied/generated at build time from vendor/scubatalk-sdk (astro.config.mjs)
 src/content/docs/sdk/

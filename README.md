@@ -11,7 +11,7 @@ The site is static [Astro](https://astro.build) with no client JavaScript, cooki
 | Repo                                                                          | What                                                                                            |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | [`scubatalk-app`](https://github.com/majani-plus/scubatalk-app)               | The iOS and Android app. Reads `status.json` from this site and links to its privacy and terms. |
-| [`scubatalk-client`](https://github.com/majani-plus/scubatalk-client)         | The ScubaTalk SDK the app is built on                                                           |
+| [`scubatalk-sdk`](https://github.com/majani-plus/scubatalk-sdk)               | The ScubaTalk SDK the app is built on                                                           |
 | [`scubatalk-push-relay`](https://github.com/majani-plus/scubatalk-push-relay) | Optional Cloudflare Worker for push notifications (`push.scubatalk.app`)                        |
 | `scubatalk-web` (this repo)                                                   | The website                                                                                     |
 

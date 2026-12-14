@@ -1,0 +1,2 @@
+# The SDK was renamed from scubatalk-client to scubatalk-sdk (2026-12-14).
+/sdk/api/scubatalk-client/* /sdk/api/scubatalk-sdk/:splat 301

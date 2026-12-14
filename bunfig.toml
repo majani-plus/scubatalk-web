@@ -1,3 +1,3 @@
 [test]
-# Only the site's tests, not vendor/scubatalk-client's.
+# Only the site's tests, not vendor/scubatalk-sdk's.
 root = "src"

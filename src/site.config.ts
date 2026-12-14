@@ -7,7 +7,7 @@ export const launch = {
   apkAvailable: false,
   /** The app, website and relay repos are public on GitHub. Until then, no GitHub links to them are shown. */
   reposPublic: true,
-  /** The SDK repo (scubatalk-client) is public: turns on the /sdk docs and links to the SDK repo. */
+  /** The SDK repo (scubatalk-sdk) is public: turns on the /sdk docs and links to the SDK repo. */
   sdkPublic: true,
   /** ScubaTalk is live on the App Store: shows Safari's Smart App Banner on iPhone (`appStoreId`). */
   appStoreLive: false,
@@ -18,7 +18,7 @@ export const appStoreId = "6840903232";
 
 const github = {
   app: "https://github.com/majani-plus/scubatalk-app",
-  client: "https://github.com/majani-plus/scubatalk-client",
+  client: "https://github.com/majani-plus/scubatalk-sdk",
   web: "https://github.com/majani-plus/scubatalk-web",
   relay: "https://github.com/majani-plus/scubatalk-push-relay",
 };
@@ -28,7 +28,7 @@ export const appRepoPath = new URL(github.app).pathname;
 export const githubLink: [string, string][] = launch.reposPublic ? [["GitHub", github.app]] : [];
 
 /**
- * SDK docs at /sdk/, built from the vendor/scubatalk-client submodule (see astro.config.mjs).
+ * SDK docs at /sdk/, built from the vendor/scubatalk-sdk submodule (see astro.config.mjs).
  * On once the SDK repo is public; `SDK_DOCS=1 bun run build` builds them locally before that.
  */
 export const sdkDocs = launch.sdkPublic || launch.reposPublic || process.env.SDK_DOCS === "1";
