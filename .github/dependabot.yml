@@ -1,9 +1,7 @@
 version: 2
 updates:
-  # Keeps the SDK docs at /sdk (and their changelog) in step with each SDK release.
-  - package-ecosystem: gitsubmodule
-    directory: /
-    schedule: { interval: daily }
+  # The SDK docs submodule (vendor/scubatalk-sdk) is moved to each release tag by hand, not by
+  # Dependabot: it would follow main and publish docs for unreleased code.
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
