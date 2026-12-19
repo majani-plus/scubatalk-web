@@ -12,6 +12,7 @@ import s15 from "../assets/screenshots/15-search.png";
 import Icon from "../components/Icon.astro";
 import Nav from "../components/Nav.astro";
 import Phone from "../components/Phone.astro";
+import StoreBadge from "../components/StoreBadge.astro";
 import Base from "../layouts/Base.astro";
 import { launch, sdkDocs, site } from "../site.config";
 
@@ -154,17 +155,18 @@ const faq: [string, string][] = [
         <div class="hero-ctas">
           {
             launch.playStoreLive ? (
-              <a href={site.playStore} class="btn btn-lg btn-primary"><Icon name="play" />Get it on Google Play</a>
+              <StoreBadge store="play" />
             ) : launch.apkAvailable ? (
               <a href="/download" class="btn btn-lg btn-primary"><Icon name="download" />Download for Android</a>
             ) : (
               <a href="/download" class="btn btn-lg btn-primary">Coming soon</a>
             )
           }
+          {launch.appStoreLive && <StoreBadge store="apple" />}
           {launch.reposPublic && <a href={site.repos.app} target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline"><Icon name="code" />View the code<span class="vh"> (opens in a new tab)</span></a>}
         </div>
         <p class="hero-note">
-          {launch.playStoreLive ? <>Also as an <a href="/download">APK</a> · iPhone coming soon</> : launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
+          {launch.playStoreLive ? <>Also as an <a href="/download">APK</a>{!launch.appStoreLive && " · iPhone coming soon"}</> : launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
         </p>
       </div>
       <div class="hero-phones">
@@ -325,11 +327,12 @@ const faq: [string, string][] = [
         <div class="get-btns">
           {
             launch.playStoreLive ? (
-              <a href={site.playStore} class="btn btn-lg btn-primary"><Icon name="play" />Get it on Google Play</a>
+              <StoreBadge store="play" />
             ) : (
               <span class="soon">Google Play · soon</span>
             )
           }
+          {launch.appStoreLive ? <StoreBadge store="apple" /> : <span class="soon">App Store · soon</span>}
           {
             launch.apkAvailable ? (
               <a href="/download" class:list={["btn btn-lg", launch.playStoreLive ? "btn-outline" : "btn-primary"]}><Icon name="download" />Download APK</a>
@@ -337,7 +340,6 @@ const faq: [string, string][] = [
               <span class="soon">Android APK · soon</span>
             )
           }
-          <span class="soon">App Store · soon</span>
         </div>
       </div>
     </section>
@@ -433,6 +435,7 @@ const faq: [string, string][] = [
     margin-top: 28px;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
   }
   .hero-note {
@@ -1046,6 +1049,7 @@ const faq: [string, string][] = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 12px;
   }
   .soon {

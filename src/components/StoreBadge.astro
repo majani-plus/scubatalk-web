@@ -1,0 +1,43 @@
+---
+// Official store badges, used unchanged as Google's and Apple's badge rules require.
+// Shown only for a store whose listing is live (`launch.playStoreLive`, `launch.appStoreLive`).
+import { appStoreUrl, site } from "../site.config";
+
+interface Props {
+  store: "play" | "apple";
+}
+const { store } = Astro.props;
+---
+
+{
+  store === "play" ? (
+    <a href={site.playStore} class="store-badge play">
+      <img src="/badges/google-play.png" alt="Get it on Google Play" width="646" height="250" />
+    </a>
+  ) : (
+    <a href={appStoreUrl} class="store-badge apple">
+      <img src="/badges/app-store.svg" alt="Download on the App Store" width="120" height="40" />
+    </a>
+  )
+}
+
+<style>
+  /* Both badges show at the same visible height (54px). Google's PNG has clear space built in, so it's drawn larger and pulled in. */
+  .store-badge {
+    display: inline-flex;
+    flex: none;
+    border-radius: 10px;
+  }
+  .store-badge img {
+    display: block;
+    flex: none;
+    max-width: none;
+    height: 3.375rem;
+    width: auto;
+  }
+  /* The PNG is 646×250 with the badge at 564×168 inside, 41px in from each edge. */
+  .play img {
+    height: calc(3.375rem * 250 / 168);
+    margin: calc(3.375rem * -41 / 168);
+  }
+</style>

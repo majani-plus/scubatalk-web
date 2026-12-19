@@ -4,6 +4,7 @@ import appIcon from "../assets/brand/app-icon-1024.png";
 import Icon from "../components/Icon.astro";
 import Nav from "../components/Nav.astro";
 import SmallFooter from "../components/SmallFooter.astro";
+import StoreBadge from "../components/StoreBadge.astro";
 import Base from "../layouts/Base.astro";
 import { appName, getApk } from "../release";
 import { developersLink, githubLink, launch, site } from "../site.config";
@@ -59,7 +60,9 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
               </div>
             </div>
             <p>The easiest way to install and stay up to date.{site.minAndroid && ` ${site.minAndroid}+`}</p>
-            <a href={site.playStore} class="btn btn-lg btn-primary dl-btn"><Icon name="play" />Get it on Google Play</a>
+            <div class="dl-badge">
+              <StoreBadge store="play" />
+            </div>
           </section>
         ) : (
           <section aria-labelledby="play-h" class="dl-card card">
@@ -93,12 +96,24 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
           )
         }
       </section>
-      <section aria-labelledby="ios-h" class="dl-card card">
-        <span class="badge">Coming soon</span>
-        <h2 id="ios-h">iPhone</h2>
-        <p>On its way to the App Store.</p>
-        <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
-      </section>
+      {
+        launch.appStoreLive ? (
+          <section aria-labelledby="ios-h" class="dl-card card">
+            <h2 id="ios-h">iPhone and iPad</h2>
+            <p>Free on the App Store, with automatic updates.</p>
+            <div class="dl-badge">
+              <StoreBadge store="apple" />
+            </div>
+          </section>
+        ) : (
+          <section aria-labelledby="ios-h" class="dl-card card">
+            <span class="badge">Coming soon</span>
+            <h2 id="ios-h">iPhone</h2>
+            <p>On its way to the App Store.</p>
+            <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
+          </section>
+        )
+      }
     </div>
 
     {launch.apkAvailable && (
@@ -205,6 +220,11 @@ bun run android</pre>
   .dl-btn {
     margin-top: auto;
     padding: 0 24px;
+  }
+  .dl-badge {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
   }
   .notes {
     display: inline-flex;

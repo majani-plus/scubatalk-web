@@ -17,6 +17,7 @@ export const launch = {
 
 /** App Store ID, for the Smart App Banner. (Chrome's Play install prompt needs client JS and a CSP exception, so the site has none.) */
 export const appStoreId = "6840903232";
+export const appStoreUrl = `https://apps.apple.com/app/id${appStoreId}`;
 
 const github = {
   app: "https://github.com/majani-plus/scubatalk-app",
