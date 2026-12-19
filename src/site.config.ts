@@ -5,6 +5,8 @@
 export const launch = {
   /** A signed APK is attached to a public GitHub release. */
   apkAvailable: true,
+  /** ScubaTalk is live on Google Play (`site.playStore`). */
+  playStoreLive: true,
   /** The app, website and relay repos are public on GitHub. Until then, no GitHub links to them are shown. */
   reposPublic: true,
   /** The SDK repo (scubatalk-sdk) is public: turns on the /sdk docs and links to the SDK repo. */
@@ -42,6 +44,8 @@ export const site = {
   /** Public feedback board: ideas, bug reports and the roadmap. */
   feedback: "https://feedback.scubatalk.app",
   scubaboard: "https://scubaboard.com",
+  /** Google Play listing (package app.scubatalk). */
+  playStore: "https://play.google.com/store/apps/details?id=app.scubatalk",
   repos: github,
   // The APK details are read at build time from the latest GitHub release of
   // `repos.app` (see src/release.ts). These are used only when that fails

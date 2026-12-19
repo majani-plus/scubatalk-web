@@ -34,7 +34,8 @@ const jsonLd = {
       license: "https://opensource.org/licenses/MIT",
       publisher: { "@type": "Organization", name: site.publisher },
       url: site.url,
-      ...(launch.reposPublic && { sameAs: [site.repos.app] }),
+      ...(launch.playStoreLive && { installUrl: site.playStore, downloadUrl: site.playStore }),
+      sameAs: [...(launch.playStoreLive ? [site.playStore] : []), ...(launch.reposPublic ? [site.repos.app] : [])],
     },
   ],
 };
@@ -90,8 +91,20 @@ const faq: [string, string][] = [
     "ScubaTalk is an unofficial one: a free app for reading and posting on the ScubaBoard forums from your phone. It's a community project, not made by, affiliated with or endorsed by ScubaBoard.",
   ],
   [
+    "Is there a ScubaBoard app for Android?",
+    launch.playStoreLive
+      ? `Yes: ScubaTalk, an unofficial app for the ScubaBoard forums, is free on ${link(site.playStore, "Google Play")}. It isn't made by ScubaBoard. You log in with your ScubaBoard account, or read as a guest.`
+      : "ScubaTalk, an unofficial app for the ScubaBoard forums, is coming to Android. It isn't made by ScubaBoard.",
+  ],
+  [
+    "Is there a ScubaBoard app for iPhone?",
+    "ScubaTalk, an unofficial app for the ScubaBoard forums, is coming to the App Store for iPhone and iPad. It isn't made by ScubaBoard. Until then, scubaboard.com works in Safari.",
+  ],
+  [
     "Does ScubaTalk work on iPhone and Android?",
-    launch.apkAvailable
+    launch.playStoreLive
+      ? `Yes. Android is on ${link(site.playStore, "Google Play")} now (or as an ${link("/download", "APK")}), and the iPhone version is coming to the App Store soon.`
+      : launch.apkAvailable
       ? "Yes. Android is ready to download now, and the iPhone version is coming to the App Store soon."
       : "Yes, it's made for both. It isn't out yet: Android comes first, then iPhone.",
   ],
@@ -140,7 +153,9 @@ const faq: [string, string][] = [
         <p class="hero-sub">Read and reply on ScubaBoard in a calm, native app for Android and iPhone.</p>
         <div class="hero-ctas">
           {
-            launch.apkAvailable ? (
+            launch.playStoreLive ? (
+              <a href={site.playStore} class="btn btn-lg btn-primary"><Icon name="play" />Get it on Google Play</a>
+            ) : launch.apkAvailable ? (
               <a href="/download" class="btn btn-lg btn-primary"><Icon name="download" />Download for Android</a>
             ) : (
               <a href="/download" class="btn btn-lg btn-primary">Coming soon</a>
@@ -149,7 +164,7 @@ const faq: [string, string][] = [
           {launch.reposPublic && <a href={site.repos.app} target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline"><Icon name="code" />View the code<span class="vh"> (opens in a new tab)</span></a>}
         </div>
         <p class="hero-note">
-          {launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
+          {launch.playStoreLive ? <>Also as an <a href="/download">APK</a> · iPhone coming soon</> : launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
         </p>
       </div>
       <div class="hero-phones">
@@ -309,13 +324,19 @@ const faq: [string, string][] = [
         <h2 id="get-h" class="h2-display">Get ScubaTalk. It's free.</h2>
         <div class="get-btns">
           {
+            launch.playStoreLive ? (
+              <a href={site.playStore} class="btn btn-lg btn-primary"><Icon name="play" />Get it on Google Play</a>
+            ) : (
+              <span class="soon">Google Play · soon</span>
+            )
+          }
+          {
             launch.apkAvailable ? (
-              <a href="/download" class="btn btn-lg btn-primary"><Icon name="download" />Download APK</a>
+              <a href="/download" class:list={["btn btn-lg", launch.playStoreLive ? "btn-outline" : "btn-primary"]}><Icon name="download" />Download APK</a>
             ) : (
               <span class="soon">Android APK · soon</span>
             )
           }
-          <span class="soon">Google Play · soon</span>
           <span class="soon">App Store · soon</span>
         </div>
       </div>
@@ -418,6 +439,10 @@ const faq: [string, string][] = [
     margin: 16px 0 0;
     font-size: 0.875rem;
     color: var(--on-navy-muted);
+  }
+  .hero-note a {
+    color: var(--on-navy);
+    font-weight: 600;
   }
   .hero-phones {
     flex: 1 1 360px;

@@ -3,9 +3,11 @@ import { getCollection } from "astro:content";
 import { launch, sdkDocs, site } from "../site.config";
 
 export async function GET() {
-  const status = launch.apkAvailable
-    ? "Android is available as a download; the iPhone version is coming to the App Store."
-    : "Not released yet: coming to Android first, then iPhone.";
+  const status = launch.playStoreLive
+    ? `Android: on Google Play (${site.playStore}), or as a signed APK from ${site.url}/download. iPhone: coming to the App Store.`
+    : launch.apkAvailable
+      ? "Android is available as a download; the iPhone version is coming to the App Store."
+      : "Not released yet: coming to Android first, then iPhone.";
   const guides = sdkDocs
     ? (await getCollection("docs"))
         .filter((d) => d.id.startsWith("sdk/guides/"))
@@ -21,6 +23,12 @@ export async function GET() {
 - Free: no price, no in-app purchases, no ads, no analytics, no tracking.
 - Status: ${status}
 - License: MIT.${launch.reposPublic ? " The code for the app, this website, the notification service and the SDK is public on GitHub." : ""}
+
+## Common questions
+
+- Is there a ScubaBoard app for Android? ScubaTalk is an unofficial one${launch.playStoreLive ? `, free on Google Play: ${site.playStore}` : ", coming soon"}. It isn't made by ScubaBoard.
+- Is there a ScubaBoard app for iPhone? ScubaTalk is coming to the App Store. It isn't made by ScubaBoard.
+- Do I need a separate account? No. Log in with an existing ScubaBoard account, or read as a guest.
 
 ## Website
 

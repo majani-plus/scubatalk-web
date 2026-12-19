@@ -15,7 +15,9 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
 <Base
   title="Download ScubaTalk for Android and iPhone"
   description={
-    launch.apkAvailable
+    launch.playStoreLive
+      ? "Get ScubaTalk, the free, open-source and unofficial app for the ScubaBoard forums, on Google Play or as a signed APK. iPhone is coming soon."
+      : launch.apkAvailable
       ? "Get the free, open-source ScubaTalk app for Android. Signed APK from GitHub, with Google Play and the App Store coming soon."
       : "ScubaTalk, a free, open-source and unofficial app for the ScubaBoard forums, is coming soon to Android and iPhone."
   }
@@ -34,7 +36,9 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
       <h1 class="page-title">Download ScubaTalk</h1>
       <p class="page-lede">
         {
-          launch.apkAvailable
+          launch.playStoreLive
+            ? "Free on Google Play today. The App Store is on the way."
+            : launch.apkAvailable
             ? "Free for Android today. Google Play and the App Store are on the way."
             : "ScubaTalk isn't out yet. It's coming to Android first, then the App Store. It will be free."
         }
@@ -44,7 +48,29 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
 
   <main id="main" class="wrap dl">
     <div class="cards">
-      <section aria-labelledby="apk-h" class="dl-card apk">
+      {
+        launch.playStoreLive ? (
+          <section aria-labelledby="play-h" class="dl-card apk">
+            <div class="apk-head">
+              <Picture src={appIcon} alt="" widths={[56, 112]} sizes="56px" formats={["avif", "webp"]} fallbackFormat="png" class="apk-icon" />
+              <div>
+                <h2 id="play-h">Google Play</h2>
+                <p class="apk-meta">Free · Automatic updates</p>
+              </div>
+            </div>
+            <p>The easiest way to install and stay up to date.{site.minAndroid && ` ${site.minAndroid}+`}</p>
+            <a href={site.playStore} class="btn btn-lg btn-primary dl-btn"><Icon name="play" />Get it on Google Play</a>
+          </section>
+        ) : (
+          <section aria-labelledby="play-h" class="dl-card card">
+            <span class="badge">Coming soon</span>
+            <h2 id="play-h">Google Play</h2>
+            <p>Automatic updates, once the listing is live.</p>
+            <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
+          </section>
+        )
+      }
+      <section aria-labelledby="apk-h" class:list={["dl-card", launch.playStoreLive ? "card" : "apk"]}>
         <div class="apk-head">
           <Picture src={appIcon} alt="" widths={[56, 112]} sizes="56px" formats={["avif", "webp"]} fallbackFormat="png" class="apk-icon" />
           <div>
@@ -55,8 +81,8 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
         {
           launch.apkAvailable ? (
             <>
-              <p>Signed release from GitHub.{site.minAndroid && ` ${site.minAndroid}+`}</p>
-              <a href={apk.downloadUrl} class="btn btn-lg btn-primary dl-btn"><Icon name="download" />Download APK</a>
+              <p>{launch.playStoreLive && "For phones without Google Play. "}Signed release from GitHub.{site.minAndroid && ` ${site.minAndroid}+`}</p>
+              <a href={apk.downloadUrl} class:list={["btn dl-btn", launch.playStoreLive ? "btn-tonal" : "btn-lg btn-primary"]}><Icon name="download" />Download APK</a>
               <a href={`${site.repos.app}/releases`} class="notes">Release notes and older versions</a>
             </>
           ) : (
@@ -66,12 +92,6 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
             </>
           )
         }
-      </section>
-      <section aria-labelledby="play-h" class="dl-card card">
-        <span class="badge">Coming soon</span>
-        <h2 id="play-h">Google Play</h2>
-        <p>Automatic updates, once the listing is live.</p>
-        <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
       </section>
       <section aria-labelledby="ios-h" class="dl-card card">
         <span class="badge">Coming soon</span>
