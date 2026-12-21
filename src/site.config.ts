@@ -52,10 +52,10 @@ export const site = {
   // `repos.app` (see src/release.ts). These are used only when that fails
   // (repo private, no release yet, offline build). `null` = show fallback text.
   apkFallback: {
-    version: "v1.1.0" as string | null,
+    version: "v1.1.1" as string | null,
     size: "125 MB" as string | null,
-    date: "19 December 2026" as string | null,
-    sha256: "81306a632f9e07bd3e1ee7b35069edec70e2f6a3d29136bb0723213e1655364d" as string | null,
+    date: "21 December 2026" as string | null,
+    sha256: "2f3b1ce65088d806a1045c2ddaa1197f124bd4392f86c7d6edbc68816b009824" as string | null,
   },
   // Not available from the GitHub API, so set it by hand.
   minAndroid: "Android 7.0" as string | null, // Expo SDK 58 minSdk 24
