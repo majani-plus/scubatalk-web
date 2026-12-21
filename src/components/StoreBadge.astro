@@ -1,8 +1,7 @@
 ---
 // Official store badges, used unchanged as Google's and Apple's badge rules require.
 // A store whose listing isn't live yet (`launch.playStoreLive`, `launch.appStoreLive`) gets a disabled
-// "Coming soon" badge of the same size instead. It has no store logo: Apple and Google don't allow
-// their logos or badges to be changed, so it only borrows the badge's shape.
+// "Coming soon" badge of the same size instead, with the logo from the official badge.
 import { appStoreUrl, launch, site } from "../site.config";
 import Icon from "./Icon.astro";
 
@@ -12,12 +11,18 @@ interface Props {
 const { store } = Astro.props;
 const live = store === "play" ? launch.playStoreLive : launch.appStoreLive;
 const name = store === "play" ? "Google Play" : "the App Store";
+// The Apple logo, cut from /badges/app-store.svg.
+const apple = ["M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z", "M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z"];
 ---
 
 {
   !live ? (
     <span class="store-badge soon" role="img" aria-label={`Coming soon to ${name}`}>
-      <Icon name="phone" />
+      {store === "apple" ? (
+        <svg viewBox="18.2 8.6 9.2 20" aria-hidden="true" fill="currentColor">{apple.map((d) => <path d={d} />)}</svg>
+      ) : (
+        <Icon name="phone" />
+      )}
       <span class="soon-text">
         <span class="soon-top">Coming soon to</span>
         <span class="soon-name">{store === "play" ? "Google Play" : "App Store"}</span>
@@ -63,7 +68,7 @@ const name = store === "play" ? "Google Play" : "the App Store";
   }
   .soon :global(svg) {
     width: 26px;
-    height: 26px;
+    height: 28px;
   }
   .soon-text {
     display: flex;
