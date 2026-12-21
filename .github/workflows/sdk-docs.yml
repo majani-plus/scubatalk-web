@@ -1,0 +1,38 @@
+# Keeps the SDK docs at /sdk/ on the latest scubatalk-sdk release: moves the vendor/scubatalk-sdk
+# submodule to the newest v* tag and pushes, which makes Cloudflare rebuild the site.
+name: SDK docs
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sdk-docs
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Move the SDK submodule to its latest release
+        run: |
+          cd vendor/scubatalk-sdk
+          git fetch --quiet --tags origin
+          latest=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          current=$(git describe --tags --exact-match HEAD 2>/dev/null || true)
+          if [ -z "$latest" ] || [ "$latest" = "$current" ]; then
+            echo "SDK docs already at ${current:-$(git rev-parse --short HEAD)}"
+            exit 0
+          fi
+          git checkout --quiet "$latest"
+          cd ../..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -am "SDK docs: $latest"
+          git push --quiet
+          echo "SDK docs moved to $latest"

@@ -18,6 +18,7 @@ This is the static Astro site for scubatalk.app. Use Bun.
 - Tokens and shared CSS: `src/styles/global.css`
 - Pages: `src/pages/`. Head and SEO: `src/layouts/Base.astro`; legal and help pages: `src/layouts/Doc.astro`
 - App status file (kill switch, hidden posts): `public/status.json`, read by the app at launch
+- SDK docs at `/sdk/`: built from the `vendor/scubatalk-sdk` submodule (guides, CHANGELOG, API reference). The `SDK docs` workflow (`.github/workflows/sdk-docs.yml`) moves it to the newest `v*` tag every day and pushes, so the site follows each SDK release on its own. To update straight after a release, run that workflow (`gh workflow run sdk-docs.yml`). Never pin the submodule to an untagged commit by hand.
 - Security headers and cache rules: `public/_headers`. Hosting: `wrangler.jsonc` (Cloudflare Workers static assets)
 - Design source of truth: the current pages, plus the brand and tokens in the app repo (`scubatalk-app/design/`)
 
