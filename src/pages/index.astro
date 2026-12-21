@@ -162,11 +162,11 @@ const faq: [string, string][] = [
               <a href="/download" class="btn btn-lg btn-primary">Coming soon</a>
             )
           }
-          {launch.appStoreLive && <StoreBadge store="apple" />}
+          <StoreBadge store="apple" />
           {launch.reposPublic && <a href={site.repos.app} target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline"><Icon name="code" />View the code<span class="vh"> (opens in a new tab)</span></a>}
         </div>
         <p class="hero-note">
-          {launch.playStoreLive ? <>Also as an <a href="/download">APK</a>{!launch.appStoreLive && " · iPhone coming soon"}</> : launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
+          {launch.playStoreLive ? <>Also as an <a href="/download">APK</a></> : launch.apkAvailable ? "iPhone coming soon" : "Not released yet: coming to Android and iPhone"} · Not affiliated with ScubaBoard
         </p>
       </div>
       <div class="hero-phones">
@@ -332,7 +332,7 @@ const faq: [string, string][] = [
               <span class="soon">Google Play · soon</span>
             )
           }
-          {launch.appStoreLive ? <StoreBadge store="apple" /> : <span class="soon">App Store · soon</span>}
+          <StoreBadge store="apple" />
           {
             launch.apkAvailable ? (
               <a href="/download" class:list={["btn btn-lg", launch.playStoreLive ? "btn-outline" : "btn-primary"]}><Icon name="download" />Download APK</a>

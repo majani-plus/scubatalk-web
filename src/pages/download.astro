@@ -110,7 +110,9 @@ const meta = launch.apkAvailable ? [apk.version, apk.size, apk.date].filter(Bool
             <span class="badge">Coming soon</span>
             <h2 id="ios-h">iPhone</h2>
             <p>On its way to the App Store.</p>
-            <a href={`mailto:${site.email}`} class="btn btn-tonal dl-btn">Ask us for news</a>
+            <div class="dl-badge">
+              <StoreBadge store="apple" />
+            </div>
           </section>
         )
       }
