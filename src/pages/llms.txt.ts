@@ -20,7 +20,7 @@ export async function GET() {
 > ScubaTalk is a free, open-source, unofficial app for reading and posting on the ScubaBoard scuba diving forums (scubaboard.com) from an iPhone or Android phone. It isn't affiliated with or endorsed by ScubaBoard. It's a community project, published by Majani Plus.
 
 - Posts are shown live from ScubaBoard and never copied. People log in with their existing ScubaBoard account, or read as a guest. There is no separate ScubaTalk account.
-- Free: no price, no in-app purchases, no analytics, no tracking. The app shows ScubaBoard's own ads, which help fund the forum; ScubaTalk earns nothing from them.
+- Free: no price, no in-app purchases, no analytics, no tracking. The ads in the app are ScubaBoard's own, from the businesses that help keep the forum running. ScubaTalk earns nothing from them.
 - Status: ${status}
 - License: MIT.${launch.reposPublic ? " The code for the app, this website, the notification service and the SDK is public on GitHub." : ""}
 
