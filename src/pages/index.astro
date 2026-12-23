@@ -123,7 +123,7 @@ const faq: [string, string][] = [
   ],
   [
     "Why are there ads?",
-    "They're ScubaBoard's own ads, the same ones as on its website. The businesses behind them, many from the diving world, help keep the forum running for everyone. ScubaTalk earns nothing from them.",
+    "They're ScubaBoard's own ads, the same ones as on its website. The businesses behind them, many from the diving world, help keep the forum running for everyone. We keep them few, clearly labelled and at natural breaks, because making ads easy to live with is part of what ScubaTalk is for. ScubaTalk earns nothing from them.",
   ],
   [
     "Can I support ScubaBoard?",
@@ -282,6 +282,17 @@ const faq: [string, string][] = [
           ))
         }
       </ul>
+      <div class="gentle card">
+        <h3>Ads that stay out of your way</h3>
+        <p>
+          Ads help keep ScubaBoard running, so we show its own ads and work hard to make them easy to live with. That's part of our mission: the forum gets the support it needs, and you get to read in peace.
+        </p>
+        <ul>
+          <li><Icon name="check" />Few of them, placed at natural breaks</li>
+          <li><Icon name="check" />Always labelled, so you know what's an ad</li>
+          <li><Icon name="check" />No ad tracking by us, and we earn nothing from them</li>
+        </ul>
+      </div>
       <div class="supporter dark">
         <Icon name="heart" class="supporter-ico" />
         <p><strong>Love ScubaBoard?</strong> <span>Help keep it running by becoming a ScubaBoard Supporter.</span></p>
@@ -904,6 +915,39 @@ const faq: [string, string][] = [
   .sb-grid .tile {
     width: 44px;
     height: 44px;
+  }
+  .gentle {
+    margin-top: 16px;
+    padding: 24px clamp(20px, 4vw, 36px);
+    border-radius: var(--radius-card);
+  }
+  .gentle h3 {
+    margin: 0;
+    font-size: 1.375rem;
+  }
+  .gentle p {
+    margin: 10px 0 0;
+    max-width: 68ch;
+    line-height: 1.55;
+  }
+  .gentle ul {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-weight: 600;
+  }
+  .gentle li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gentle :global(.ico) {
+    width: 20px;
+    height: 20px;
+    flex: none;
   }
   .supporter {
     margin-top: 16px;
