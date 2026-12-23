@@ -62,6 +62,10 @@ export const site = {
 } as const;
 
 export const privacy = {
+  effectiveDate: "23 December 2026",
+} as const;
+
+export const terms = {
   effectiveDate: "14 December 2026",
 } as const;
 

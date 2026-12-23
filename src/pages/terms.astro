@@ -1,6 +1,6 @@
 ---
 import Doc from "../layouts/Doc.astro";
-import { legal, privacy, site } from "../site.config";
+import { legal, terms, site } from "../site.config";
 ---
 
 <Doc
@@ -8,7 +8,7 @@ import { legal, privacy, site } from "../site.config";
   heading="Terms of use"
   description="The terms for using ScubaTalk, an unofficial client for the ScubaBoard forums: your responsibilities, content rules, and the limits of our role."
   path="/terms"
-  sub={`For the ScubaTalk app · ${privacy.effectiveDate ? `Effective ${privacy.effectiveDate}` : "Draft, effective date to be announced"}`}
+  sub={`For the ScubaTalk app · ${terms.effectiveDate ? `Effective ${terms.effectiveDate}` : "Draft, effective date to be announced"}`}
 >
   <p>
     These terms are an agreement between you and {legal.company} ("Majani Plus", "we", "us"), {legal.registration}, about your use of the ScubaTalk app (the "App"). By logging in or otherwise using the App, you agree to them. If you don't agree, don't use the App.
